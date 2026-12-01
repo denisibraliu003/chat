@@ -49,6 +49,6 @@ Run from the repository root:
 
 ## Testing & QA
 
-- `bun run check` is the full gate; `.github/workflows/test.yml` runs the same scripts as parallel jobs on every PR. Workspaces implement no `test` or `type-check` task yet, so `turbo test`/`turbo type-check` are no-ops; the build typechecks every workspace, `type-check` covers `.sandcastle/`, and `bun test ./.sandcastle` runs its tests. Add workspace tests with `bun test` and a `test` script so Turbo picks them up.
+- `bun run check` is the full gate; `.github/workflows/test.yml` runs the same scripts as parallel jobs on every PR. Workspaces implement no `test` or `type-check` task yet, so `turbo test`/`turbo type-check` are no-ops; the build typechecks every workspace, `type-check` covers `.sandcastle/`, and `bun test --cwd .sandcastle` runs its tests (Bun 1.2.4, the pinned version, rejects `bun test ./.sandcastle` and skips dot-directories when scanning). Add workspace tests with `bun test` and a `test` script so Turbo picks them up.
 - For asset-only changes, use `bun run build:client --force` when checking the bundle: Turbo's build inputs omit CSS, SVG, and `public/` assets.
 - Smoke test: start `bun run dev`, then run `curl -fsS http://localhost:3000/hello` and expect `{"message":"Hello BHVR!","success":true}`. Open the URL printed by Vite and click **Call API**; expect `Message: Hello BHVR!` and `Success: true`.

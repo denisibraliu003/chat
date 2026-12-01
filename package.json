@@ -20,7 +20,7 @@
     "build:server": "turbo build --filter=server",
     "lint": "biome lint .",
     "type-check": "turbo type-check && tsc -p .sandcastle",
-    "test": "turbo test && bun test ./.sandcastle",
+    "test": "turbo test && bun test --cwd .sandcastle",
     "check": "bun run lint && bun run type-check && bun run build && bun run test",
     "postinstall": "turbo build --filter=shared --filter=server",
     "format": "biome format . --write"
