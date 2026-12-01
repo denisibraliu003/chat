@@ -1,3 +1,10 @@
+import {
+	Button,
+	Link,
+	Surface,
+	Typography,
+	buttonVariants,
+} from "@heroui/react";
 import { useMutation } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
@@ -37,7 +44,7 @@ function Index() {
 
 	return (
 		<div className="max-w-xl mx-auto flex flex-col gap-6 items-center justify-center min-h-screen">
-			<a
+			<Link
 				href="https://github.com/stevedylandev/bhvr"
 				target="_blank"
 				rel="noopener"
@@ -47,34 +54,34 @@ function Index() {
 					className="w-16 h-16 cursor-pointer"
 					alt="beaver logo"
 				/>
-			</a>
-			<h1 className="text-5xl font-black">bhvr</h1>
-			<h2 className="text-2xl font-bold">Bun + Hono + Vite + React</h2>
-			<p>A typesafe fullstack monorepo</p>
+			</Link>
+			<Typography type="h1" className="text-5xl font-black">
+				bhvr
+			</Typography>
+			<Typography type="h2" className="text-2xl font-bold">
+				Bun + Hono + Vite + React
+			</Typography>
+			<Typography color="muted">A typesafe fullstack monorepo</Typography>
 			<div className="flex items-center gap-4">
-				<button
-					type="button"
-					onClick={() => sendRequest()}
-					className="bg-black text-white px-2.5 py-1.5 rounded-md"
-				>
-					Call API
-				</button>
-				<a
+				<Button onPress={() => sendRequest()}>Call API</Button>
+				<Link
 					target="_blank"
 					href="https://bhvr.dev"
-					className="border-1 border-black text-black px-2.5 py-1.5 rounded-md"
+					className={buttonVariants({ variant: "outline" })}
 					rel="noopener"
 				>
 					Docs
-				</a>
+				</Link>
 			</div>
 			{data && (
-				<pre className="bg-gray-100 p-4 rounded-md">
-					<code>
-						Message: {data.message} <br />
-						Success: {data.success.toString()}
-					</code>
-				</pre>
+				<Surface variant="secondary" className="rounded-xl p-4">
+					<pre>
+						<code>
+							Message: {data.message} <br />
+							Success: {data.success.toString()}
+						</code>
+					</pre>
+				</Surface>
 			)}
 		</div>
 	);

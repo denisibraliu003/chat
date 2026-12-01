@@ -32,6 +32,7 @@ Run from the repository root:
 ## Code Conventions & Common Patterns
 
 - Follow `biome.json`: tabs, double quotes, recommended lint rules, and import organization. Use PascalCase for components and types, named `Route` exports for route files, and Tailwind utilities for styling.
+- The frontend builds on HeroUI v3 (`@heroui/react`) and its semantic theme tokens. `client/DESIGN.md` is the visual contract and `client/AGENTS.md` covers the setup, including the single theme controller in `client/src/routes/__root.tsx`.
 - Register endpoints in the chain that defines `app` so their types reach `hcWithType`. Keep the factory's `app` import type-only; use package exports for cross-workspace imports and infer client payloads from RPC rather than duplicating contracts.
 - `client/src/main.tsx` provides one React Query client. The home route keeps the RPC client at module scope and stores the displayed result in local React state. There is no DI container or global app store.
 - Await the response and check `res.ok` before parsing JSON. `ApiResponse.success` is literally `true`, not a failure flag. The demo logs non-OK responses and thrown errors separately but leaves the previous result intact and resolves the mutation. Reject the mutation if the UI needs React Query error state.
@@ -51,4 +52,4 @@ Run from the repository root:
 
 - `bun run check` is the full gate; `.github/workflows/test.yml` runs the same scripts as parallel jobs on every PR. Workspaces implement no `test` or `type-check` task yet, so `turbo test`/`turbo type-check` are no-ops; the build typechecks every workspace, `type-check` covers `.sandcastle/`, and `bun test --cwd .sandcastle` runs its tests (Bun 1.2.4, the pinned version, rejects `bun test ./.sandcastle` and skips dot-directories when scanning). Add workspace tests with `bun test` and a `test` script so Turbo picks them up.
 - For asset-only changes, use `bun run build:client --force` when checking the bundle: Turbo's build inputs omit CSS, SVG, and `public/` assets.
-- Smoke test: start `bun run dev`, then run `curl -fsS http://localhost:3000/hello` and expect `{"message":"Hello BHVR!","success":true}`. Open the URL printed by Vite and click **Call API**; expect `Message: Hello BHVR!` and `Success: true`.
+- Smoke test: start `bun run dev`, then run `curl -fsS http://localhost:3000/hello` and expect `{"message":"Hello BHVR!","success":true}`. Open the URL printed by Vite and click **Call API**; expect `Message: Hello BHVR!` and `Success: true`. The same pass covers appearance; see `client/AGENTS.md` for the device-theme checks.
