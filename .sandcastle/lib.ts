@@ -16,7 +16,7 @@ export const OUTPUT_DIR = process.env.OUTPUT_DIR ?? "/tmp";
 export function onRunner(name: string) {
 	return {
 		name,
-		agent: claudeCode("claude-opus-5", {
+		agent: claudeCode("claude-sonnet-5-5", {
 			env: { CLAUDE_CODE_OAUTH_TOKEN: required("CLAUDE_CODE_OAUTH_TOKEN") },
 			permissionMode: "bypassPermissions",
 		}),
