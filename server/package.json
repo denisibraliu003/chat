@@ -22,6 +22,7 @@
     "shared": "workspace:*"
   },
   "devDependencies": {
+    "@hono/cli": "^0.1.11",
     "@types/bun": "latest"
   }
 }
