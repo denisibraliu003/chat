@@ -15,7 +15,7 @@ The intended product is **Unified Chat**, a shared inbox across messaging platfo
 - `server/src/` — Hono endpoints in `index.ts`; browser-safe RPC factory in `client.ts`.
 - `shared/src/` — cross-workspace contracts. Re-export public types through `shared/src/index.ts`; `shared/types` is not a package export.
 - `.github/workflows/` — `test.yml` is CI; its `check` job is the required context. `agent-*.yml` and `architecture-review.yml` run Claude Code on labeled issues and PRs (see `docs/agents/triage-labels.md`).
-- `.sandcastle/` — driver scripts (`<task>/<task>.ts`, run with Bun) and prompts for those workflows. `agent.ts` runs the `claude` CLI headless (installed by each workflow) and validates its `<output>` block with Zod.
+- `.factory/` — driver scripts (`<task>/<task>.ts`, run with Bun) and prompts for those workflows. `agent.ts` runs the `claude` CLI headless (installed by each workflow) and validates its `<output>` block with Zod.
 
 ## Development Commands
 
@@ -49,7 +49,7 @@ Run from the repository root:
 
 ## Testing & QA
 
-- `bun run check` is the full gate; `.github/workflows/test.yml` runs the same scripts as parallel jobs on every PR. Workspaces implement no `test` or `type-check` task yet, so `turbo test`/`turbo type-check` are no-ops; the build typechecks every workspace, `type-check` covers `.sandcastle/`, and `bun test --cwd .sandcastle` runs its tests (Bun 1.2.4, the pinned version, rejects `bun test ./.sandcastle` and skips dot-directories when scanning). Add workspace tests with `bun test` and a `test` script so Turbo picks them up.
+- `bun run check` is the full gate; `.github/workflows/test.yml` runs the same scripts as parallel jobs on every PR. Workspaces implement no `test` or `type-check` task yet, so `turbo test`/`turbo type-check` are no-ops; the build typechecks every workspace, `type-check` covers `.factory/`, and `bun test --cwd .factory` runs its tests (Bun 1.2.4, the pinned version, rejects `bun test ./.factory` and skips dot-directories when scanning). Add workspace tests with `bun test` and a `test` script so Turbo picks them up.
 - For asset-only changes, use `bun run build:client --force` when checking the bundle: Turbo's build inputs omit CSS, SVG, and `public/` assets.
 - Smoke test: start `bun run dev`, then run `curl -fsS http://localhost:3000/hello` and expect `{"message":"Hello BHVR!","success":true}`. Open the URL printed by Vite and click **Call API**; expect `Message: Hello BHVR!` and `Success: true`.
 

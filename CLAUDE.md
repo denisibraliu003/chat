@@ -12,7 +12,7 @@ Use the five default triage labels. See `docs/agents/triage-labels.md` when mapp
 
 ### Agent workflows
 
-GitHub Actions run Claude Code on labeled issues and PRs: `.github/workflows/agent-*.yml` hold the label state machine, `.sandcastle/<task>/` hold the driver scripts and prompts. A PRD flows `/to-prd-project` → `agent:to-issues` (or `/to-issues-project`) → `agent:implement` → `agent:review` → human merge. `bun run check` is the gate both agents and CI run. Usage and setup: `docs/software-factory.md`.
+GitHub Actions run Claude Code on labeled issues and PRs: `.github/workflows/agent-*.yml` hold the label state machine, `.factory/<task>/` hold the driver scripts and prompts. A PRD flows `/to-prd-project` → `agent:to-issues` (or `/to-issues-project`) → `agent:implement` → `agent:review` → human merge. `bun run check` is the gate both agents and CI run. Usage and setup: `docs/software-factory.md`.
 
 ### Domain docs
 

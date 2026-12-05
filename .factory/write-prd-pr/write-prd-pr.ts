@@ -7,5 +7,5 @@ const PRD_NUMBER = required("PRD_NUMBER");
 await writePrMetadata(
 	`write-prd-pr-#${PRD_NUMBER}`,
 	path.join(import.meta.dirname, "prompt.md"),
-	{ PRD_NUMBER, PRD_TITLE: required("PRD_TITLE") },
+	{ PRD_NUMBER, PRD_TITLE: required("PRD_TITLE"), BRANCH: required("BRANCH") },
 );
