@@ -26,12 +26,14 @@ Run from the repository root:
 | `bun install` | Install all workspaces and build `shared` and `server` on postinstall. |
 | `bun run dev` | Start Vite, Hono, and both upstream TypeScript watchers. `dev:client` and `dev:server` start only the named workspace, without upstream watchers. |
 | `bun run build` | Build `shared` → `server` → `client`. Use `bun run build:client` or `bun run build:server` for narrower builds that still include dependencies. |
-| `bun run lint` | Run oxlint (`lint:fix` applies fixes). It skips vendored `.agents/`, `.claude/`, and `.heroui-docs/`. Biome is still the formatter: `bun run format` rewrites the repo; format only edited source files to avoid touching generated routes. |
+| `bun run lint` | Run oxlint (`lint:fix` applies fixes). It skips vendored `.agents/`, `.claude/`, and `.heroui-docs/`. |
+| `bun run format` | Check formatting with oxfmt (2-space indentation, double quotes, sorted imports; JS/TS/JSON/CSS only); writes nothing. `format:fix` rewrites files. |
+| `bun run quality` | Run lint and format checks in parallel; `quality:fix` runs `lint:fix` then `format:fix`. |
 | `bun run check` | Lint, type-check, build, and test: the gate CI and agents run before committing. |
 
 ## Code Conventions & Common Patterns
 
-- Follow `.oxlintrc.json` (oxlint) for lint rules and `biome.json` for formatting: tabs, double quotes, and import organization. Use PascalCase for components and types, named `Route` exports for route files, and Tailwind utilities for styling.
+- Follow `.oxlintrc.json` (oxlint) for lint rules and `.oxfmtrc.json` (oxfmt) for formatting: 2-space indentation, double quotes, and sorted imports. Use PascalCase for components and types, named `Route` exports for route files, and Tailwind utilities for styling.
 - Register endpoints in the chain that defines `app` so their types reach `hcWithType`. Keep the factory's `app` import type-only; use package exports for cross-workspace imports and infer client payloads from RPC rather than duplicating contracts.
 - Inside `client/src` and `server/src`, import project files through `~/` (= that workspace's `src/`), e.g. `~/shared/lib/auth/session`; only same-folder siblings stay `./x`. The server's `tsc-alias` build step rewrites `~/` to relative paths in `dist/`, so the client can read the RPC types.
 - `client/src/main.tsx` provides one React Query client. The home route keeps the RPC client at module scope and stores the displayed result in local React state. There is no DI container or global app store.
@@ -41,7 +43,7 @@ Run from the repository root:
 
 - `client/src/main.tsx` mounts React and wires the router and query provider. `client/vite.config.ts` puts the TanStack Router plugin before React and enables Tailwind.
 - Edit `client/src/routes/`, not `client/src/routeTree.gen.ts`. If the generated tree is missing or stale, regenerate it with `bun run dev:client` before building: the client runs `tsc -b` before Vite.
-- Use the workspace manifests, `turbo.json`, `.oxlintrc.json`, and `biome.json` as tooling references. README examples using `App.tsx`, raw `fetch`, detached Hono route registration, ESLint, or `shared/types` are stale.
+- Use the workspace manifests, `turbo.json`, `.oxlintrc.json`, and `.oxfmtrc.json` as tooling references. README examples using `App.tsx`, raw `fetch`, detached Hono route registration, ESLint, or `shared/types` are stale.
 
 ## Runtime/Tooling Preferences
 

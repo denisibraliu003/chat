@@ -22,9 +22,12 @@
     "lint:fix": "oxlint --fix .",
     "type-check": "turbo type-check && tsc -p .factory",
     "test": "turbo test && bun test --cwd .factory",
-    "check": "bun run lint && bun run type-check && bun run build && bun run test",
+    "check": "bun run quality && bun run type-check && bun run build && bun run test",
     "postinstall": "turbo build --filter=shared --filter=server",
-    "format": "biome format . --write"
+    "format": "oxfmt --check .",
+    "format:fix": "oxfmt .",
+    "quality": "turbo run //#quality",
+    "quality:fix": "turbo run //#quality:fix"
   },
   "keywords": [
     "bun",
@@ -35,8 +38,8 @@
     "turbo"
   ],
   "devDependencies": {
-    "@biomejs/biome": "^2.6.9",
     "bun-types": "latest",
+    "oxfmt": "^0.81.0",
     "oxlint": "^1.96.0",
     "turbo": "^2.5.5",
     "zod": "^4.4.3"

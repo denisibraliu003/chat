@@ -26,7 +26,9 @@ Run from the monorepo root (`..`):
 | `bun run dev:client` | Start Vite and regenerate the route tree. Does not start the API or upstream watchers. |
 | `bun run dev` | Run Vite, Hono, and the upstream TypeScript watchers for end-to-end work. |
 | `bun run build:client` | Build dependencies, then type-check and bundle the client. Add `--force` for asset-only verification; Turbo's build inputs omit CSS, SVG, and `public/` assets. |
-| `bun run lint` | Run oxlint across the repo. Scope write-mode formatting to edited source files. |
+| `bun run lint` | Run oxlint across the repo (`lint:fix` applies fixes). |
+| `bun run format` | Check formatting with oxfmt (2-space indentation); writes nothing. `format:fix` rewrites files. |
+| `bun run quality` | Lint and format checks in parallel; `quality:fix` fixes both. |
 
 ## Code Conventions & Common Patterns
 
@@ -39,7 +41,7 @@ Run from the monorepo root (`..`):
 
 - `vite.config.ts` — registers the TanStack Router plugin before React and enables Tailwind. `src/index.css` loads Tailwind.
 - `src/routeTree.gen.ts` — generated from `src/routes/`; do not hand-edit or format it. If missing or stale, start Vite dev before building: the client runs `tsc -b` before Vite.
-- `package.json` and `tsconfig*.json` — scripts and separate strict TypeScript projects for app source and Vite config. Use these and `../.oxlintrc.json`/`../biome.json` over the starter README's ESLint examples.
+- `package.json` and `tsconfig*.json` — scripts and separate strict TypeScript projects for app source and Vite config. Use these and `../.oxlintrc.json`/`../.oxfmtrc.json` over the starter README's ESLint examples.
 
 ## Runtime/Tooling Preferences
 
