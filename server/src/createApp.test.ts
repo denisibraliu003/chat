@@ -1,6 +1,6 @@
-import { PGlite } from "@electric-sql/pglite";
 import { describe, expect, test } from "bun:test";
-import { createTestApp, testConfig } from "./testing/testApp";
+import { PGlite } from "@electric-sql/pglite";
+import { createTestApp, testConfig } from "~/testing/testApp";
 
 const clientUrl = testConfig.clientUrl;
 const app = await createTestApp();

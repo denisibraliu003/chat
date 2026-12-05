@@ -31,6 +31,7 @@ Run from the monorepo root (`..`):
 ## Code Conventions & Common Patterns
 
 - Export each file route as `Route`. Use PascalCase for components and types, `import type` for type-only imports, tabs, double quotes, and Tailwind utilities for styling.
+- Import project files as `~/…` (= `src/`); only same-folder siblings stay `./x`. The alias is declared in `tsconfig.app.json` (type-check), `tsconfig.json` (Bun tests read only this file), and `vite.config.ts` (`resolve.alias`); keep all three in sync.
 - The home route creates its RPC client at module scope and stores the displayed payload in local React state, not the Query cache. There is no global app store or DI container.
 - Await the response and check `res.ok` before parsing JSON. The demo logs non-OK responses and thrown errors separately, leaves the previous result visible, and resolves the mutation. Throw or propagate errors when a feature needs React Query error state.
 

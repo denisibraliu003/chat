@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, test } from "bun:test";
-import { createTestApp, testConfig } from "../testing/testApp";
+import { createTestApp, testConfig } from "~/testing/testApp";
 
 let app: Awaited<ReturnType<typeof createTestApp>>;
 beforeAll(async () => {

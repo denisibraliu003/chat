@@ -28,21 +28,22 @@ Run from the monorepo root (`..`):
 | Command | Use |
 | --- | --- |
 | `bun install` | Install all workspaces; postinstall builds `shared` and `server`. |
-| `bun run dev:server` | Watch the Bun entry point and emit server declarations with `tsc --watch`. This does not start the shared watcher. |
+| `bun run dev:server` | Watch the Bun entry point and emit server declarations with `tsc --watch` plus `tsc-alias --watch`. This does not start the shared watcher. |
 | `bun run dev` | Start the API, Vite client, and shared watcher together. |
-| `bun run build:server` | Build shared first, then type-check and emit the server with `tsc`. Use `bun run build:client` to check RPC changes against the UI as well. |
+| `bun run build:server` | Build shared first, then type-check and emit the server with `tsc && tsc-alias`. Use `bun run build:client` to check RPC changes against the UI as well. |
 | `bun run lint` | Run Biome across the repository. |
 
 ## Code Conventions & Common Patterns
 
 - Register RPC-visible endpoints in the chain that defines `app`, with inline handlers that return `c.text` or `c.json`. Detached route registrations do not update the exported RPC type.
 - Import contracts with `import type` from `shared`, not `shared/types` or sibling source paths. Use PascalCase for types, camelCase for functions, tabs, and double quotes.
+- Import project files as `~/…` (= `src/`, declared in `tsconfig.json` `paths`); only same-folder siblings stay `./x`. Bun resolves `~/` at runtime and in tests; `tsc-alias` rewrites it to relative paths in `dist/` because the client reads those declarations for RPC types.
 - Handlers are stateless; there is no DI container. `createApp`'s `onError` passes `HTTPException` responses through and turns any other thrown error into a logged `{ "message": "Internal Server Error" }` JSON 500.
 
 ## Important Files
 
 - `package.json` — server scripts and the `server` and `server/client` export targets.
-- `tsconfig.json` — extends the root strict config and emits JS plus declarations from `src/` to `dist/`.
+- `tsconfig.json` — extends the root strict config, declares the `~/*` path alias, and emits JS plus declarations from `src/` to `dist/` (post-processed by `tsc-alias`).
 - `../turbo.json` and `../biome.json` — workspace build ordering and lint/format rules. Prefer manifests and source over README examples when they disagree.
 
 ## Runtime/Tooling Preferences

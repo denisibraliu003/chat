@@ -19,7 +19,12 @@
 
 		// Module resolution
 		"moduleResolution": "bundler",
-		"allowImportingTsExtensions": false
+		"allowImportingTsExtensions": false,
+
+		// `~/` = src/. tsc-alias rewrites it to relative paths in dist, which the client reads for RPC types.
+		"paths": {
+			"~/*": ["./src/*"]
+		}
 	},
 	"include": ["src/**/*"],
 	"exclude": ["node_modules", "dist", "src/**/*.test.ts"]

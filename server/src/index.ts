@@ -1,6 +1,6 @@
+import { createDb } from "~/db/db";
+import { parseEnv } from "~/env/env";
 import { createApp } from "./createApp";
-import { createDb } from "./db/db";
-import { parseEnv } from "./env/env";
 
 const env = parseEnv(process.env);
 

@@ -1,9 +1,9 @@
 import { Button, Card, Typography } from "@heroui/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { api } from "../../lib/auth/api";
-import { authClient } from "../../lib/auth/authClient";
-import { sessionQueryOptions } from "../../lib/auth/session";
+import { api } from "~/lib/auth/api";
+import { authClient } from "~/lib/auth/authClient";
+import { sessionQueryOptions } from "~/lib/auth/session";
 
 export const Route = createFileRoute("/_authenticated/")({
 	component: Index,

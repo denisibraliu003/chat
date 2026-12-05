@@ -33,6 +33,7 @@ Run from the repository root:
 
 - Follow `biome.json`: tabs, double quotes, recommended lint rules, and import organization. Use PascalCase for components and types, named `Route` exports for route files, and Tailwind utilities for styling.
 - Register endpoints in the chain that defines `app` so their types reach `hcWithType`. Keep the factory's `app` import type-only; use package exports for cross-workspace imports and infer client payloads from RPC rather than duplicating contracts.
+- Inside `client/src` and `server/src`, import project files through `~/` (= that workspace's `src/`), e.g. `~/lib/auth/session`; only same-folder siblings stay `./x`. The server's `tsc-alias` build step rewrites `~/` to relative paths in `dist/`, so the client can read the RPC types.
 - `client/src/main.tsx` provides one React Query client. The home route keeps the RPC client at module scope and stores the displayed result in local React state. There is no DI container or global app store.
 - Await the response and check `res.ok` before parsing JSON. `ApiResponse.success` is literally `true`, not a failure flag. The demo logs non-OK responses and thrown errors separately but leaves the previous result intact and resolves the mutation. Reject the mutation if the UI needs React Query error state.
 

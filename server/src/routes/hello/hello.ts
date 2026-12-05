@@ -1,5 +1,5 @@
 import type { ApiResponse } from "shared";
-import { createRouter } from "../../auth/requireAuth";
+import { createRouter } from "~/auth/requireAuth";
 
 export default createRouter().get("/", (c) => {
 	const data: ApiResponse = {

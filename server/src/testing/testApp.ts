@@ -1,8 +1,8 @@
 import { PGlite } from "@electric-sql/pglite";
 import { drizzle } from "drizzle-orm/pglite";
 import { migrate } from "drizzle-orm/pglite/migrator";
-import { createApp } from "../createApp";
-import * as schema from "../db/schema/auth-schema";
+import { createApp } from "~/createApp";
+import * as schema from "~/db/schema/auth-schema";
 
 export const testConfig = {
 	clientUrl: "http://localhost:5173",

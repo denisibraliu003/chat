@@ -1,7 +1,7 @@
 import { Button } from "@heroui/react";
 import { useState } from "react";
-import { authClient } from "../lib/auth/authClient";
-import { authErrorMessage } from "../lib/auth/authErrors";
+import { authClient } from "~/lib/auth/authClient";
+import { authErrorMessage } from "~/lib/auth/authErrors";
 
 function GoogleLogo() {
 	return (

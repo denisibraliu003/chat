@@ -1,6 +1,6 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import type { Db } from "../db/db";
+import type { Db } from "~/db/db";
 
 export type AuthConfig = {
 	clientUrl: string;

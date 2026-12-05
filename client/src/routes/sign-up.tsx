@@ -1,11 +1,11 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
-import { AuthLayout } from "../components/AuthLayout";
-import { authClient } from "../lib/auth/authClient";
-import { authErrorMessage } from "../lib/auth/authErrors";
-import { signUpSchema } from "../lib/auth/schemas";
-import { sessionQueryOptions } from "../lib/auth/session";
-import { createForm } from "../lib/form/createForm";
+import { AuthLayout } from "~/components/AuthLayout";
+import { authClient } from "~/lib/auth/authClient";
+import { authErrorMessage } from "~/lib/auth/authErrors";
+import { signUpSchema } from "~/lib/auth/schemas";
+import { sessionQueryOptions } from "~/lib/auth/session";
+import { createForm } from "~/lib/form/createForm";
 
 export const Route = createFileRoute("/sign-up")({
 	beforeLoad: async ({ context }) => {
