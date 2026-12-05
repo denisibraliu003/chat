@@ -36,7 +36,7 @@ function Index() {
 	});
 
 	return (
-		<div className="max-w-xl mx-auto flex flex-col gap-6 items-center justify-center min-h-screen">
+		<div className="max-w-xl mx-auto flex flex-col gap-6 items-center justify-center flex-1">
 			<a
 				href="https://github.com/stevedylandev/bhvr"
 				target="_blank"
