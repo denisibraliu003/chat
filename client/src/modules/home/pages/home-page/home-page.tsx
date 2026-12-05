@@ -1,5 +1,5 @@
-import { buttonVariants, Typography } from "@heroui/react";
-import { Link, useRouter } from "@tanstack/react-router";
+import { Typography } from "@heroui/react";
+import { useRouter } from "@tanstack/react-router";
 import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 
 import { SignOutButton } from "~/modules/auth/components/sign-out-button/sign-out-button";
@@ -19,12 +19,6 @@ export function HomePage() {
           Unified Chat
         </Typography.Heading>
         <GreetingCard />
-        <Link
-          to="/onboarding"
-          className={buttonVariants({ variant: "primary" })}
-        >
-          Set up your inbox
-        </Link>
         <SignOutButton />
       </div>
       <TanStackRouterDevtools router={router} />

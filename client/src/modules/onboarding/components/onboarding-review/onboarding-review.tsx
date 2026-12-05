@@ -1,21 +1,26 @@
 import { If } from "@commonkit/conditional";
 import { Separator, Surface } from "@heroui/react";
+import {
+  PLATFORM_IDS,
+  PLATFORM_NAMES,
+  type PlatformId,
+  ROLE_LABELS,
+  TEAM_SIZE_LABELS,
+} from "shared";
 
 import type { WorkDetails } from "~/modules/onboarding/components/work-details-fields/work-details-fields";
-import { platformGroups } from "~/modules/onboarding/utils/platforms";
+import { PLATFORM_LOGOS } from "~/modules/onboarding/utils/platforms";
 
 type OnboardingReviewProps = {
   details: WorkDetails;
-  selectedKeys: Set<string | number>;
+  selectedPlatforms: Set<PlatformId>;
 };
 
 export function OnboardingReview({
   details,
-  selectedKeys,
+  selectedPlatforms,
 }: OnboardingReviewProps) {
-  const platforms = platformGroups.flatMap((group) =>
-    group.platforms.filter(({ id }) => selectedKeys.has(id)),
-  );
+  const platforms = PLATFORM_IDS.filter((id) => selectedPlatforms.has(id));
   const website = details.website.trim();
 
   return (
@@ -23,11 +28,15 @@ export function OnboardingReview({
       <dl className="grid grid-cols-2 gap-4">
         <div>
           <dt className="text-xs text-muted">What you do</dt>
-          <dd className="mt-1 text-sm font-medium">{details.role}</dd>
+          <dd className="mt-1 text-sm font-medium">
+            {details.role ? ROLE_LABELS[details.role] : null}
+          </dd>
         </div>
         <div>
           <dt className="text-xs text-muted">Team size</dt>
-          <dd className="mt-1 text-sm font-medium">{details.teamSize}</dd>
+          <dd className="mt-1 text-sm font-medium">
+            {TEAM_SIZE_LABELS[details.teamSize]}
+          </dd>
         </div>
         <If condition={Boolean(website)}>
           <div className="col-span-2">
@@ -46,13 +55,17 @@ export function OnboardingReview({
         </If>
         <If condition={platforms.length > 0}>
           <ul className="flex flex-wrap gap-2">
-            {platforms.map(({ id, name, logo }) => (
+            {platforms.map((platform) => (
               <li
-                key={id}
+                key={platform}
                 className="flex items-center gap-2 rounded-full bg-default px-3 py-1.5 text-sm"
               >
-                <img src={logo} alt="" className="size-4 object-contain" />
-                {name}
+                <img
+                  src={PLATFORM_LOGOS[platform]}
+                  alt=""
+                  className="size-4 object-contain"
+                />
+                {PLATFORM_NAMES[platform]}
               </li>
             ))}
           </ul>

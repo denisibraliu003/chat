@@ -16,7 +16,7 @@ export const STEPS: Step = {
   review: {
     number: 3,
     title: "Review your setup",
-    description: "Preview only. Your choices reset when you leave.",
+    description: "Check your answers before you finish.",
   },
 };
 

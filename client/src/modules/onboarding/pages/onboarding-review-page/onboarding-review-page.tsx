@@ -7,7 +7,10 @@ export function OnboardingReviewPage() {
 
   return (
     <OnboardingStep step="review">
-      <OnboardingReview details={details} selectedKeys={selectedPlatforms} />
+      <OnboardingReview
+        details={details}
+        selectedPlatforms={selectedPlatforms}
+      />
     </OnboardingStep>
   );
 }

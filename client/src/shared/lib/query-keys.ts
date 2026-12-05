@@ -2,4 +2,5 @@
 export const queryKeys = {
   session: ["session"],
   hello: ["hello"],
+  onboarding: ["onboarding"],
 } as const;

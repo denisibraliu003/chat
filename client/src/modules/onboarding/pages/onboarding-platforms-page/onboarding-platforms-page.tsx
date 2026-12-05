@@ -8,7 +8,7 @@ export function OnboardingPlatformsPage() {
   return (
     <OnboardingStep step="platforms">
       <PlatformPicker
-        selectedKeys={selectedPlatforms}
+        selectedPlatforms={selectedPlatforms}
         onSelectionChange={setSelectedPlatforms}
       />
     </OnboardingStep>
