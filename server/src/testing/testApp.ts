@@ -15,6 +15,8 @@ export const testConfig = {
 
 export async function createTestApp(client = new PGlite()) {
   const db = drizzle(client, { schema });
-  await migrate(db, { migrationsFolder: `${import.meta.dir}/../../drizzle` });
+  await migrate(db, {
+    migrationsFolder: `${import.meta.dirname}/../../drizzle`,
+  });
   return createApp({ db, config: testConfig });
 }

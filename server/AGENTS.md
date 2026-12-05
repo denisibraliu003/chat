@@ -37,7 +37,7 @@ Run from the monorepo root (`..`):
 
 - Register RPC-visible endpoints in the chain that defines `app`, with inline handlers that return `c.text` or `c.json`. Detached route registrations do not update the exported RPC type.
 - Import contracts with `import type` from `shared`, not `shared/types` or sibling source paths. Use PascalCase for types, camelCase for functions, tabs, and double quotes.
-- Import project files as `~/…` (= `src/`, declared in `tsconfig.json` `paths`); only same-folder siblings stay `./x`. Bun resolves `~/` at runtime and in tests; `tsc-alias` rewrites it to relative paths in `dist/` because the client reads those declarations for RPC types.
+- Import project files as `~/…` (= `src/`, declared in `tsconfig.json` `paths`); only same-folder siblings stay `./x`. Bun resolves `~/` at runtime and Vitest via its config alias; `tsc-alias` rewrites it to relative paths in `dist/` because the client reads those declarations for RPC types.
 - Handlers are stateless; there is no DI container. `createApp`'s `onError` passes `HTTPException` responses through and turns any other thrown error into a logged `{ "message": "Internal Server Error" }` JSON 500.
 
 ## Important Files
@@ -52,7 +52,7 @@ Use Bun to install and run the API; the root manifest declares `bun@1.2.4`. Upda
 
 ## Testing & QA
 
-- `bun test` (via Turbo in `bun run check`) builds the app with `createTestApp()` (`src/testing/testApp.ts`): PGlite migrated from `drizzle/` and a fixed config, so no network or secrets. Assert over `app.request()`.
+- Vitest (`vitest run` on Node, via Turbo in `bun run check`; `bun run test:watch` in `server/` for watch mode, config in `vitest.config.ts`, which resolves `~/`) builds the app with `createTestApp()` (`src/testing/testApp.ts`): PGlite migrated from `drizzle/` and a fixed config, so no network or secrets. Assert over `app.request()`.
 - Smoke test with dev running: `curl -i http://localhost:3000/api/hello` returns 401. Sign up with `curl -c jar -H 'Content-Type: application/json' -H 'Origin: http://localhost:5173' -d '{"name":"Ada","email":"a@example.com","password":"password123"}' http://localhost:3000/api/auth/sign-up/email`, then `curl -b jar http://localhost:3000/api/hello` returns `{"message":"Hello Ada!","success":true}`.
 
 ## Hono CLI

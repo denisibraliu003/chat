@@ -1,6 +1,5 @@
-import { describe, expect, test } from "bun:test";
-
 import { PGlite } from "@electric-sql/pglite";
+import { describe, expect, test } from "vitest";
 
 import { createTestApp, testConfig } from "~/testing/testApp";
 
