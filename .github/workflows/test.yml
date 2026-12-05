@@ -8,7 +8,7 @@
 #   build  = bun run build                         (shared → server → client;
 #                                                   tsc for every workspace)
 #   test   = bun run test                          (workspace tests via Turbo;
-#                                                   .factory via bun test)
+#                                                   .factory via vitest)
 #
 # If you add a step to `check`, add it to one of these jobs too.
 #

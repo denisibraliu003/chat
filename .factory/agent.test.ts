@@ -1,5 +1,4 @@
-import { describe, expect, test } from "bun:test";
-
+import { describe, expect, test } from "vitest";
 import { z } from "zod";
 
 import { parseOutput, renderPrompt } from "./agent";
@@ -26,7 +25,7 @@ describe("renderPrompt", () => {
   });
 
   test("fails on a command that exits non-zero", () => {
-    expect(() => renderPrompt("!`exit 3`", {})).toThrow();
+    expect(() => renderPrompt("!`exit 3`", {})).toThrow(/Command failed/);
   });
 });
 
