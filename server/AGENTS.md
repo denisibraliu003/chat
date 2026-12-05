@@ -8,7 +8,7 @@ This workspace is the Bun/Hono API for the bhvr TypeScript starter. It demonstra
 
 - `src/index.ts` validates env (`src/env/env.ts`, Zod, fails fast), builds the app with `createApp({ db, config })` from `src/createApp.ts`, and default-exports `{ port, fetch }` for Bun. The app has an `/api` base path, CORS restricted to `CLIENT_URL` with credentials, and one router per folder (`src/hello/hello.ts`, no index files) mounted with `.route()`. Better Auth is mounted at `/api/auth/*` (`src/auth/auth.ts`; passwords 8–64, account linking off). `requireAuth(auth)` (`src/auth/requireAuth.ts`) sets `user`/`session` or returns 401. `GET /api/hello` requires a session and returns an `ApiResponse` greeting the User by name. Server code reads config only from the env module. Copy `.env.example` to `.env`. The shared contract’s `success` field is the literal `true`.
 - `src/client.ts` derives `AppType` from `createApp`'s return type and exposes `hcWithType` (sends credentials) through `server/client`. Keep its import type-only so the browser does not load server code.
-- `../client/src/routes/index.tsx` calls `client.api.hello.$get()` directly, without a Vite proxy. The URL is `VITE_SERVER_URL` or `http://localhost:3000`. The caller checks `res.ok` before parsing JSON and infers the response type from RPC.
+- `../client/src/routes/_authenticated/index.tsx` calls `client.api.hello.$get()` directly, without a Vite proxy. The URL is `VITE_SERVER_URL` or `http://localhost:3000`. The caller checks `res.ok` before parsing JSON and infers the response type from RPC.
 
 ## Database & Env
 

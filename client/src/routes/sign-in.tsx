@@ -1,0 +1,59 @@
+import { useQueryClient } from "@tanstack/react-query";
+import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
+import { AuthLayout } from "../components/AuthLayout";
+import { authClient } from "../lib/auth/authClient";
+import { authErrorMessage } from "../lib/auth/authErrors";
+import { signInSchema } from "../lib/auth/schemas";
+import { sessionQueryOptions } from "../lib/auth/session";
+import { createForm } from "../lib/form/createForm";
+
+export const Route = createFileRoute("/sign-in")({
+	beforeLoad: async ({ context }) => {
+		const session =
+			await context.queryClient.ensureQueryData(sessionQueryOptions);
+		if (session) throw redirect({ to: "/" });
+	},
+	component: SignIn,
+});
+
+const { Form, FormInput, FormSubmit, FormError } = createForm(signInSchema);
+
+function SignIn() {
+	const queryClient = useQueryClient();
+	const navigate = useNavigate();
+
+	return (
+		<AuthLayout
+			title="Welcome back"
+			subtitle="Sign in to your Unified Chat account"
+			switchPrompt="Don't have an account?"
+			switchLabel="Sign up"
+			switchHref="/sign-up"
+		>
+			<Form
+				defaultValues={{ email: "", password: "" }}
+				onSubmit={async (values) => {
+					const { error } = await authClient.signIn.email(values);
+					if (error) return authErrorMessage(error);
+					await queryClient.invalidateQueries({ queryKey: ["session"] });
+					await navigate({ to: "/" });
+				}}
+			>
+				<FormError />
+				<FormInput
+					name="email"
+					label="Email"
+					type="email"
+					autoComplete="email"
+				/>
+				<FormInput
+					name="password"
+					label="Password"
+					type="password"
+					autoComplete="current-password"
+				/>
+				<FormSubmit>Sign in</FormSubmit>
+			</Form>
+		</AuthLayout>
+	);
+}

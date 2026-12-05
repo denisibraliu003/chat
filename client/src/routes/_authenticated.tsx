@@ -1,0 +1,19 @@
+import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
+import { ThemeToggle } from "../components/ThemeToggle";
+import { sessionQueryOptions } from "../lib/auth/session";
+
+export const Route = createFileRoute("/_authenticated")({
+	beforeLoad: async ({ context }) => {
+		const session =
+			await context.queryClient.ensureQueryData(sessionQueryOptions);
+		if (!session) throw redirect({ to: "/sign-in" });
+	},
+	component: () => (
+		<>
+			<header className="flex justify-end p-3">
+				<ThemeToggle />
+			</header>
+			<Outlet />
+		</>
+	),
+});
