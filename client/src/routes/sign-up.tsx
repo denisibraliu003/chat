@@ -1,6 +1,6 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
-import { sessionQueryOptions } from "~/lib/auth/session";
 import { SignUpPage } from "~/modules/auth/pages/sign-up-page/sign-up-page";
+import { sessionQueryOptions } from "~/shared/lib/auth/session";
 
 export const Route = createFileRoute("/sign-up")({
 	beforeLoad: async ({ context }) => {

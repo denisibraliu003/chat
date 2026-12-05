@@ -7,10 +7,6 @@ Rules for how `client/src` is laid out and named. They apply to every new or mov
 ```
 src/
   assets/                  imported assets (Vite-processed)
-  lib/                     app-wide non-UI setup shared by modules and routes
-    api.ts                 typed RPC client for the Hono server
-    auth/                  Better Auth client and session query
-    query-keys.ts          every React Query key
   modules/                 one folder per feature
     <module>/
       pages/               page components the routes render, one folder each
@@ -25,6 +21,7 @@ src/
         …
       theme-toggle/theme-toggle.tsx
     hooks/                 shared hooks, one file each
+    lib/                   app-wide setup: api.ts (Hono RPC client), auth/ (Better Auth client, session query), query-keys.ts
     utils/                 shared non-UI helpers
 ```
 
@@ -82,8 +79,8 @@ Render conditional JSX with [`@commonkit/conditional`](https://github.com/Denis-
 - A module is one feature (`auth`, `home`). Everything that only that feature uses lives inside it.
 - There is no module entry or barrel file. Routes import pages by path: `~/modules/auth/pages/sign-in-page/sign-in-page`.
 - Pages stay thin: they compose the module's components and hold no data fetching, mutations, or form logic. `SignInPage` is `AuthLayout` + `GoogleButton` + `SignInForm`; the form owns submission, and logic reused by several components lives in a hook (`useEnterApp`).
-- Setup shared across modules (the Better Auth client, the session query, the API client) lives in `lib/`, not in a module.
-- Queries and mutations live in hooks (`useGreeting`), not inline in components. Their keys come from `queryKeys` in `~/lib/query-keys`; never write a key array inline. Add new keys there.
+- Setup shared across modules (the Better Auth client, the session query, the API client) lives in `shared/lib/`, not in a module.
+- Queries and mutations live in hooks (`useGreeting`), not inline in components. Their keys come from `queryKeys` in `~/shared/lib/query-keys`; never write a key array inline. Add new keys there.
 
 ## Routes
 

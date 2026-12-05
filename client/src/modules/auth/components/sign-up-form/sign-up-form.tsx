@@ -1,8 +1,8 @@
-import { authClient } from "~/lib/auth/auth-client";
 import { useEnterApp } from "~/modules/auth/hooks/use-enter-app";
 import { authErrorMessage } from "~/modules/auth/utils/auth-errors";
 import { signUpSchema } from "~/modules/auth/utils/schemas";
 import { createForm } from "~/shared/components/form/create-form";
+import { authClient } from "~/shared/lib/auth/auth-client";
 
 const { Form, FormInput, FormSubmit, FormError } = createForm(signUpSchema);
 

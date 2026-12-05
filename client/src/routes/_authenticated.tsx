@@ -1,7 +1,7 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
-import { sessionQueryOptions } from "~/lib/auth/session";
 import { ThemeToggle } from "~/shared/components/theme-toggle/theme-toggle";
+import { sessionQueryOptions } from "~/shared/lib/auth/session";
 
 export const Route = createFileRoute("/_authenticated")({
 	beforeLoad: async ({ context }) => {

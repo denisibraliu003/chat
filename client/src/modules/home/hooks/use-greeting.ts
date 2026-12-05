@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { api } from "~/lib/api";
-import { queryKeys } from "~/lib/query-keys";
+import { api } from "~/shared/lib/api";
+import { queryKeys } from "~/shared/lib/query-keys";
 
 /** The signed-in user's greeting from `GET /api/hello`. */
 export function useGreeting() {

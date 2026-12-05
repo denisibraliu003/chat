@@ -6,12 +6,12 @@ The intended product is **Unified Chat**, a shared inbox across messaging platfo
 
 ## Architecture & Data Flow
 
-- Home (`/`, under `_authenticated`) runs a React Query query that calls `client.api.hello.$get()` (client in `client/src/lib/api.ts`) and shows the greeting. The browser talks directly to the CORS-enabled Hono server, not through Vite. Set `VITE_SERVER_URL` in the shell or `client/.env.local` to change the API origin from `http://localhost:3000`.
+- Home (`/`, under `_authenticated`) runs a React Query query that calls `client.api.hello.$get()` (client in `client/src/shared/lib/api.ts`) and shows the greeting. The browser talks directly to the CORS-enabled Hono server, not through Vite. Set `VITE_SERVER_URL` in the shell or `client/.env.local` to change the API origin from `http://localhost:3000`.
 - Hono returns `ApiResponse` from `shared`. The `server/client` factory `hcWithType` derives RPC types from the exported Hono app. Both package exports resolve to compiled JS and declarations in `dist/`; rebuild upstream if the client sees stale types.
 
 ## Key Directories
 
-- `client/src/` — layout, naming, and module rules are in `client/CODING_STANDARDS.md`. `routes/` holds thin TanStack file routes (`__root.tsx` owns the layout and router context; `_authenticated.tsx` guards its children); page components live in `modules/<feature>/pages/`, cross-module code in `shared/` (`components/`, `hooks/`, `utils/`), and shared auth/API setup in `lib/`.
+- `client/src/` — layout, naming, and module rules are in `client/CODING_STANDARDS.md`. `routes/` holds thin TanStack file routes (`__root.tsx` owns the layout and router context; `_authenticated.tsx` guards its children); page components live in `modules/<feature>/pages/`, and cross-module code in `shared/` (`components/`, `hooks/`, `utils/`, and `lib/` for auth/API setup).
 - `server/src/` — Hono endpoints in `index.ts`; browser-safe RPC factory in `client.ts`.
 - `shared/src/` — cross-workspace contracts. Re-export public types through `shared/src/index.ts`; `shared/types` is not a package export.
 - `.github/workflows/` — `test.yml` is CI; its `check` job is the required context. `agent-*.yml` and `architecture-review.yml` run Claude Code on labeled issues and PRs (see `docs/agents/triage-labels.md`).
@@ -33,7 +33,7 @@ Run from the repository root:
 
 - Follow `biome.json`: tabs, double quotes, recommended lint rules, and import organization. Use PascalCase for components and types, named `Route` exports for route files, and Tailwind utilities for styling.
 - Register endpoints in the chain that defines `app` so their types reach `hcWithType`. Keep the factory's `app` import type-only; use package exports for cross-workspace imports and infer client payloads from RPC rather than duplicating contracts.
-- Inside `client/src` and `server/src`, import project files through `~/` (= that workspace's `src/`), e.g. `~/lib/auth/session`; only same-folder siblings stay `./x`. The server's `tsc-alias` build step rewrites `~/` to relative paths in `dist/`, so the client can read the RPC types.
+- Inside `client/src` and `server/src`, import project files through `~/` (= that workspace's `src/`), e.g. `~/shared/lib/auth/session`; only same-folder siblings stay `./x`. The server's `tsc-alias` build step rewrites `~/` to relative paths in `dist/`, so the client can read the RPC types.
 - `client/src/main.tsx` provides one React Query client. The home route keeps the RPC client at module scope and stores the displayed result in local React state. There is no DI container or global app store.
 - Await the response and check `res.ok` before parsing JSON. `ApiResponse.success` is literally `true`, not a failure flag. The demo logs non-OK responses and thrown errors separately but leaves the previous result intact and resolves the mutation. Reject the mutation if the UI needs React Query error state.
 

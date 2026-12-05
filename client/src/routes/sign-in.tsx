@@ -1,6 +1,6 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
-import { sessionQueryOptions } from "~/lib/auth/session";
 import { SignInPage } from "~/modules/auth/pages/sign-in-page/sign-in-page";
+import { sessionQueryOptions } from "~/shared/lib/auth/session";
 
 export const Route = createFileRoute("/sign-in")({
 	beforeLoad: async ({ context }) => {

@@ -1,9 +1,9 @@
 import { If, Switch } from "@commonkit/conditional";
 import { Button, Spinner } from "@heroui/react";
 import { useState } from "react";
-import { authClient } from "~/lib/auth/auth-client";
 import { GoogleLogo } from "~/modules/auth/components/google-logo/google-logo";
 import { authErrorMessage } from "~/modules/auth/utils/auth-errors";
+import { authClient } from "~/shared/lib/auth/auth-client";
 
 /** Starts the Google OAuth flow: home on success, `/sign-in?error=…` on failure. */
 export function GoogleButton() {

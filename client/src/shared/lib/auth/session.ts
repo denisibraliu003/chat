@@ -1,5 +1,5 @@
 import { queryOptions } from "@tanstack/react-query";
-import { queryKeys } from "~/lib/query-keys";
+import { queryKeys } from "~/shared/lib/query-keys";
 import { authClient } from "./auth-client";
 
 /** The only session cache; Better Auth's `useSession` is deliberately unused. */
