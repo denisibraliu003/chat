@@ -24,6 +24,10 @@ _Avoid_: Channel, connection
 The access granted to the app for a specific account, workspace, or server on a **Platform**. Two Slack workspaces are two Platform Connections, not two Platforms.
 _Avoid_: Account (unqualified), platform
 
+**Platform Interest**:
+A **Platform** the **User** said, during onboarding, they want in their **Unified Inbox**. It grants no access; it is not a **Platform Connection**.
+_Avoid_: Selected platform, connection
+
 **Platform Channel**:
 A named or private space on a **Platform** that holds one or more **Platform Threads**, such as a Slack channel or a direct-message space.
 _Avoid_: Channel (unqualified), conversation
