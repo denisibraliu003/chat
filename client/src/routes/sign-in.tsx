@@ -38,7 +38,9 @@ function SignIn() {
 				onSubmit={async (values) => {
 					const { error } = await authClient.signIn.email(values);
 					if (error) return authErrorMessage(error);
-					await queryClient.invalidateQueries({ queryKey: ["session"] });
+					await queryClient.resetQueries({
+						queryKey: sessionQueryOptions.queryKey,
+					});
 					await navigate({ to: "/" });
 				}}
 			>
