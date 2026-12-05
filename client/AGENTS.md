@@ -26,12 +26,14 @@ Run from the monorepo root (`..`):
 | `bun run dev:client` | Start Vite and regenerate the route tree. Does not start the API or upstream watchers. |
 | `bun run dev` | Run Vite, Hono, and the upstream TypeScript watchers for end-to-end work. |
 | `bun run build:client` | Build dependencies, then type-check and bundle the client. Add `--force` for asset-only verification; Turbo's build inputs omit CSS, SVG, and `public/` assets. |
-| `bun run lint` | Run Biome across the repo. Scope write-mode formatting to edited source files. |
+| `bun run lint` | Run oxlint across the repo (`lint:fix` applies fixes). |
+| `bun run format` | Check formatting with oxfmt (2-space indentation); writes nothing. `format:fix` rewrites files. |
+| `bunx turbo run //#quality` | Lint and format checks in parallel; `//#quality:fix` fixes both. |
 
 ## Code Conventions & Common Patterns
 
 - Export each file route as `Route`. Use PascalCase for components and types, `import type` for type-only imports, tabs, double quotes, and Tailwind utilities for styling.
-- Import project files as `~/…` (= `src/`); only same-folder siblings stay `./x`. The alias is declared in `tsconfig.app.json` (type-check), `tsconfig.json` (Bun tests read only this file), and `vite.config.ts` (`resolve.alias`); keep all three in sync.
+- Import project files as `~/…` (= `src/`); only same-folder siblings stay `./x`. The alias is declared in `tsconfig.app.json` (type-check), `tsconfig.json` (editors read only this file; `vitest.config.ts` reuses `vite.config.ts`), and `vite.config.ts` (`resolve.alias`); keep all three in sync.
 - The home route creates its RPC client at module scope and stores the displayed payload in local React state, not the Query cache. There is no global app store or DI container.
 - Await the response and check `res.ok` before parsing JSON. The demo logs non-OK responses and thrown errors separately, leaves the previous result visible, and resolves the mutation. Throw or propagate errors when a feature needs React Query error state.
 
@@ -39,7 +41,7 @@ Run from the monorepo root (`..`):
 
 - `vite.config.ts` — registers the TanStack Router plugin before React and enables Tailwind. `src/index.css` loads Tailwind.
 - `src/routeTree.gen.ts` — generated from `src/routes/`; do not hand-edit or format it. If missing or stale, start Vite dev before building: the client runs `tsc -b` before Vite.
-- `package.json` and `tsconfig*.json` — scripts and separate strict TypeScript projects for app source and Vite config. Use these and `../biome.json` over the starter README's ESLint examples.
+- `package.json` and `tsconfig*.json` — scripts and separate strict TypeScript projects for app source and Vite config. Use these and `../.oxlintrc.json`/`../.oxfmtrc.json` over the starter README's ESLint examples.
 
 ## Runtime/Tooling Preferences
 

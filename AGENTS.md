@@ -26,12 +26,15 @@ Run from the repository root:
 | `bun install` | Install all workspaces and build `shared` and `server` on postinstall. |
 | `bun run dev` | Start Vite, Hono, and both upstream TypeScript watchers. `dev:client` and `dev:server` start only the named workspace, without upstream watchers. |
 | `bun run build` | Build `shared` → `server` → `client`. Use `bun run build:client` or `bun run build:server` for narrower builds that still include dependencies. |
-| `bun run lint` | Run Biome. It skips vendored `.agents/`, `.claude/`, and `.heroui-docs/`. `bun run format` rewrites the repo; format only edited source files to avoid touching generated routes. |
+| `bun run lint` | Run oxlint (`lint:fix` applies fixes). It skips vendored `.agents/`, `.claude/`, and `.heroui-docs/`. |
+| `bun run format` | Check formatting with oxfmt (2-space indentation, double quotes, sorted imports; JS/TS/JSON/CSS only); writes nothing. `format:fix` rewrites files. |
+| `bunx turbo run //#quality` | Run lint and format checks in parallel; `//#quality:fix` runs `lint:fix` then `format:fix`. |
 | `bun run check` | Lint, type-check, build, and test: the gate CI and agents run before committing. |
 
 ## Code Conventions & Common Patterns
 
-- Follow `biome.json`: tabs, double quotes, recommended lint rules, and import organization. Use PascalCase for components and types, named `Route` exports for route files, and Tailwind utilities for styling.
+- A Lefthook `pre-commit` hook (`lefthook.yml`, installed by `bun install`) runs `oxlint --fix` then `oxfmt` on staged files and re-stages the fixes; it blocks the commit on lint errors it can't fix. It runs no type-check or tests. Skip it for one commit with `LEFTHOOK=0 git commit ...`.
+- Follow `.oxlintrc.json` (oxlint) for lint rules and `.oxfmtrc.json` (oxfmt) for formatting: 2-space indentation, double quotes, and sorted imports. Use PascalCase for components and types, named `Route` exports for route files, and Tailwind utilities for styling.
 - Register endpoints in the chain that defines `app` so their types reach `hcWithType`. Keep the factory's `app` import type-only; use package exports for cross-workspace imports and infer client payloads from RPC rather than duplicating contracts.
 - Inside `client/src` and `server/src`, import project files through `~/` (= that workspace's `src/`), e.g. `~/shared/lib/auth/session`; only same-folder siblings stay `./x`. The server's `tsc-alias` build step rewrites `~/` to relative paths in `dist/`, so the client can read the RPC types.
 - `client/src/main.tsx` provides one React Query client. The home route keeps the RPC client at module scope and stores the displayed result in local React state. There is no DI container or global app store.
@@ -41,7 +44,7 @@ Run from the repository root:
 
 - `client/src/main.tsx` mounts React and wires the router and query provider. `client/vite.config.ts` puts the TanStack Router plugin before React and enables Tailwind.
 - Edit `client/src/routes/`, not `client/src/routeTree.gen.ts`. If the generated tree is missing or stale, regenerate it with `bun run dev:client` before building: the client runs `tsc -b` before Vite.
-- Use the workspace manifests, `turbo.json`, and `biome.json` as tooling references. README examples using `App.tsx`, raw `fetch`, detached Hono route registration, ESLint, or `shared/types` are stale.
+- Use the workspace manifests, `turbo.json`, `.oxlintrc.json`, and `.oxfmtrc.json` as tooling references. README examples using `App.tsx`, raw `fetch`, detached Hono route registration, ESLint, or `shared/types` are stale.
 
 ## Runtime/Tooling Preferences
 
@@ -50,9 +53,10 @@ Run from the repository root:
 
 ## Testing & QA
 
-- `bun run check` is the full gate; `.github/workflows/test.yml` runs the same scripts as parallel jobs on every PR. Workspaces implement no `test` or `type-check` task yet, so `turbo test`/`turbo type-check` are no-ops; the build typechecks every workspace, `type-check` covers `.factory/`, and `bun test --cwd .factory` runs its tests (Bun 1.2.4, the pinned version, rejects `bun test ./.factory` and skips dot-directories when scanning). Add workspace tests with `bun test` and a `test` script so Turbo picks them up.
+- `bun run check` is the full gate; `.github/workflows/test.yml` runs the same scripts as parallel jobs on every PR. The `client` and `server` workspaces run their tests with Vitest (`vitest run`, `test:watch` for watch mode; the client uses happy-dom and reuses `vite.config.ts`), cached per package by `turbo test`. The build typechecks every workspace, `type-check` covers `.factory/`, and `.factory` tests run from the root `test` script. Add workspace tests with Vitest and a `test` script so Turbo picks them up.
 - For asset-only changes, use `bun run build:client --force` when checking the bundle: Turbo's build inputs omit CSS, SVG, and `public/` assets.
-- Smoke test: start `bun run dev` (needs `server/.env`, see `server/AGENTS.md`). `/api/hello` now requires a session: `curl -i http://localhost:3000/api/hello` returns 401; sign up and call it with the cookie as described in `server/AGENTS.md`. In the browser, open `http://localhost:5173/sign-up` and create an account (you land on `/` signed in, greeted by name); **Sign out** returns to `/sign-in`, where the same credentials sign back in.
+- E2E: `bun run e2e` runs the Playwright suite (`e2e/`, Chromium only) against the built client (`vite preview` on :5173) and `server/src/testing/e2e-server.ts` (Bun, in-memory PGlite, :3000); no secrets needed. Run `bunx playwright install chromium` once in `e2e/`. It is not part of `bun run check`; CI runs it in the `e2e` job, which the required `check` job depends on.
+- Smoke test: start `bun run dev` (needs `server/.env`, see `server/AGENTS.md`). `/api/hello` now requires a session: `curl -i http://localhost:3000/api/hello` returns 401; sign up and call it with the cookie as described in `server/AGENTS.md`. In the browser, open `http://localhost:5173/sign-up` and create an account (you land on `/` signed in, greeted by name); **Sign out** returns to `/sign-in`, where the same credentials sign back in. The same flow is automated in `e2e/tests/auth.spec.ts` (`bun run e2e`).
 
 ## UI & Theming
 

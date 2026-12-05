@@ -3,23 +3,23 @@ import { GoogleButton } from "~/modules/auth/components/google-button/google-but
 import { SignInForm } from "~/modules/auth/components/sign-in-form/sign-in-form";
 
 export function SignInPage() {
-	return (
-		<AuthLayout>
-			<AuthLayout.Header>
-				<AuthLayout.Title>Welcome back</AuthLayout.Title>
-				<AuthLayout.Description>
-					Sign in to your account.
-				</AuthLayout.Description>
-			</AuthLayout.Header>
-			<AuthLayout.Body>
-				<GoogleButton />
-				<AuthLayout.Divider />
-				<SignInForm />
-			</AuthLayout.Body>
-			<AuthLayout.Footer>
-				Don't have an account?{" "}
-				<AuthLayout.Link to="/sign-up">Sign up</AuthLayout.Link>
-			</AuthLayout.Footer>
-		</AuthLayout>
-	);
+  return (
+    <AuthLayout>
+      <AuthLayout.Header>
+        <AuthLayout.Title>Welcome back</AuthLayout.Title>
+        <AuthLayout.Description>
+          Sign in to your account.
+        </AuthLayout.Description>
+      </AuthLayout.Header>
+      <AuthLayout.Body>
+        <GoogleButton />
+        <AuthLayout.Divider />
+        <SignInForm />
+      </AuthLayout.Body>
+      <AuthLayout.Footer>
+        Don't have an account?{" "}
+        <AuthLayout.Link to="/sign-up">Sign up</AuthLayout.Link>
+      </AuthLayout.Footer>
+    </AuthLayout>
+  );
 }

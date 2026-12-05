@@ -6,10 +6,10 @@ const contexts = createFormHookContexts();
 export const { useFormContext } = contexts;
 
 export const { useAppForm } = createFormHook({
-	fieldContext: contexts.fieldContext,
-	formContext: contexts.formContext,
-	fieldComponents: {},
-	formComponents: {},
+  fieldContext: contexts.fieldContext,
+  formContext: contexts.formContext,
+  fieldComponents: {},
+  formComponents: {},
 });
 
 /** Message from the last failed submit; rendered by `FormError`. */

@@ -1,4 +1,5 @@
-import { describe, expect, it } from "bun:test";
+import { describe, expect, it } from "vitest";
+
 import { anchoredInDiff, parseDiffLines } from "./diff-lines";
 
 const simpleDiff = `diff --git a/app/foo.ts b/app/foo.ts
@@ -104,62 +105,68 @@ index abc..def 100644
 `;
 
 describe("parseDiffLines", () => {
-	it("returns added and context lines on the right side", () => {
-		expect(parseDiffLines(simpleDiff).get("app/foo.ts")).toEqual(
-			new Set([10, 11, 12, 13, 14, 15, 16, 17]),
-		);
-	});
+  it("returns added and context lines on the right side", () => {
+    expect(parseDiffLines(simpleDiff).get("app/foo.ts")).toEqual(
+      new Set([10, 11, 12, 13, 14, 15, 16, 17]),
+    );
+  });
 
-	it("excludes removed lines and keeps counting across files", () => {
-		const result = parseDiffLines(multiFileDiff);
-		expect(result.get("app/alpha.ts")).toEqual(new Set([1, 2, 3, 4]));
-		expect(result.get("app/beta.ts")).toEqual(new Set([5, 6, 7]));
-	});
+  it("excludes removed lines and keeps counting across files", () => {
+    const result = parseDiffLines(multiFileDiff);
+    expect(result.get("app/alpha.ts")).toEqual(new Set([1, 2, 3, 4]));
+    expect(result.get("app/beta.ts")).toEqual(new Set([5, 6, 7]));
+  });
 
-	it("restarts numbering at each hunk header", () => {
-		expect(parseDiffLines(multiHunkDiff).get("app/multi.ts")).toEqual(
-			new Set([2, 3, 4, 21, 22, 23]),
-		);
-	});
+  it("restarts numbering at each hunk header", () => {
+    expect(parseDiffLines(multiHunkDiff).get("app/multi.ts")).toEqual(
+      new Set([2, 3, 4, 21, 22, 23]),
+    );
+  });
 
-	it("does not treat the new-file +++ header as content", () => {
-		expect(parseDiffLines(newFileDiff).get("app/new.ts")).toEqual(new Set([1, 2, 3]));
-	});
+  it("does not treat the new-file +++ header as content", () => {
+    expect(parseDiffLines(newFileDiff).get("app/new.ts")).toEqual(
+      new Set([1, 2, 3]),
+    );
+  });
 
-	it("skips the no-newline marker without shifting lines", () => {
-		expect(parseDiffLines(noNewlineDiff).get("app/trail.ts")).toEqual(new Set([1, 2, 3]));
-	});
+  it("skips the no-newline marker without shifting lines", () => {
+    expect(parseDiffLines(noNewlineDiff).get("app/trail.ts")).toEqual(
+      new Set([1, 2, 3]),
+    );
+  });
 
-	it("keys renamed files by their new path", () => {
-		const result = parseDiffLines(renamedFileDiff);
-		expect(result.has("app/old-name.ts")).toBe(false);
-		expect(result.get("app/new-name.ts")).toEqual(new Set([1, 2, 3, 4]));
-	});
+  it("keys renamed files by their new path", () => {
+    const result = parseDiffLines(renamedFileDiff);
+    expect(result.has("app/old-name.ts")).toBe(false);
+    expect(result.get("app/new-name.ts")).toEqual(new Set([1, 2, 3, 4]));
+  });
 
-	it("records binary files with no anchorable lines", () => {
-		expect(parseDiffLines(binaryFileDiff).get("assets/logo.png")).toEqual(new Set());
-	});
+  it("records binary files with no anchorable lines", () => {
+    expect(parseDiffLines(binaryFileDiff).get("assets/logo.png")).toEqual(
+      new Set(),
+    );
+  });
 
-	it("counts added content that itself starts with ++", () => {
-		expect(parseDiffLines(contentStartingWithPlusDiff).get("app/plus.ts")).toEqual(
-			new Set([1, 2, 3]),
-		);
-	});
+  it("counts added content that itself starts with ++", () => {
+    expect(
+      parseDiffLines(contentStartingWithPlusDiff).get("app/plus.ts"),
+    ).toEqual(new Set([1, 2, 3]));
+  });
 
-	it("returns an empty map for an empty diff", () => {
-		expect(parseDiffLines("")).toEqual(new Map());
-	});
+  it("returns an empty map for an empty diff", () => {
+    expect(parseDiffLines("")).toEqual(new Map());
+  });
 });
 
 describe("anchoredInDiff", () => {
-	it("drops comments on removed lines, unknown files, and lines outside hunks", () => {
-		const comments = [
-			{ path: "app/beta.ts", line: 6, body: "kept: context line" },
-			{ path: "app/beta.ts", line: 9, body: "dropped: outside hunk" },
-			{ path: "app/gamma.ts", line: 1, body: "dropped: not in diff" },
-		];
-		expect(anchoredInDiff(comments, multiFileDiff).map((c) => c.body)).toEqual([
-			"kept: context line",
-		]);
-	});
+  it("drops comments on removed lines, unknown files, and lines outside hunks", () => {
+    const comments = [
+      { path: "app/beta.ts", line: 6, body: "kept: context line" },
+      { path: "app/beta.ts", line: 9, body: "dropped: outside hunk" },
+      { path: "app/gamma.ts", line: 1, body: "dropped: not in diff" },
+    ];
+    expect(anchoredInDiff(comments, multiFileDiff).map((c) => c.body)).toEqual([
+      "kept: context line",
+    ]);
+  });
 });

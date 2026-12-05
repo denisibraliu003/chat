@@ -1,37 +1,39 @@
 import * as path from "node:path";
+
 import { z } from "zod";
+
 import { runAgent } from "../agent";
 import { writeOutput } from "../lib";
 
 const ArchitectureReviewOutput = z.discriminatedUnion("status", [
-	z.object({
-		status: z.literal("proposed"),
-		title: z.string().min(1).max(256),
-		body: z.string().min(1),
-		oneLineSummary: z.string().min(1),
-		candidatesConsidered: z.array(z.string().min(1)).min(1),
-	}),
-	z.object({
-		status: z.literal("skipped"),
-		reason: z.string().min(1),
-	}),
+  z.object({
+    status: z.literal("proposed"),
+    title: z.string().min(1).max(256),
+    body: z.string().min(1),
+    oneLineSummary: z.string().min(1),
+    candidatesConsidered: z.array(z.string().min(1)).min(1),
+  }),
+  z.object({
+    status: z.literal("skipped"),
+    reason: z.string().min(1),
+  }),
 ]);
 
 const result = await runAgent({
-	name: `architecture-review-${new Date().toISOString().slice(0, 10)}`,
-	promptFile: path.join(import.meta.dirname, "prompt.md"),
-	output: ArchitectureReviewOutput,
-	extractionPromptFile: path.join(import.meta.dirname, "extraction.md"),
+  name: `architecture-review-${new Date().toISOString().slice(0, 10)}`,
+  promptFile: path.join(import.meta.dirname, "prompt.md"),
+  output: ArchitectureReviewOutput,
+  extractionPromptFile: path.join(import.meta.dirname, "extraction.md"),
 });
 
 const output = result.output;
 writeOutput("architecture_review_output.json", JSON.stringify(output, null, 2));
 
 if (output.status === "proposed") {
-	writeOutput("prd_title.txt", output.title);
-	writeOutput("prd_body.md", output.body);
-	console.log(`\nProposed PRD: ${output.title}`);
-	console.log(`  candidates considered: ${output.candidatesConsidered.length}`);
+  writeOutput("prd_title.txt", output.title);
+  writeOutput("prd_body.md", output.body);
+  console.log(`\nProposed PRD: ${output.title}`);
+  console.log(`  candidates considered: ${output.candidatesConsidered.length}`);
 } else {
-	console.log(`\nSkipped — no fresh candidates.\n  reason: ${output.reason}`);
+  console.log(`\nSkipped — no fresh candidates.\n  reason: ${output.reason}`);
 }

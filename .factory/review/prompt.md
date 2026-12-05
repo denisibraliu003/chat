@@ -48,7 +48,7 @@ Invoke it with everything it needs, so it does **not** run its own discovery and
 
 - **Fixed point:** `main`. The diff to review is `git diff main...HEAD`. Do not ask for a fixed point — it is `main`.
 - **Spec:** issue #{{ISSUE_NUMBER}} — already fetched above in `<linked-issue>`. Pass this as the spec. Do **not** run `/setup-matt-pocock-skills`; the spec is provided. If the linked issue is a **PRD** (it has sub-issues), pull them with `gh api repos/$GH_REPO/issues/{{ISSUE_NUMBER}}/sub_issues` and treat each closed sub-issue as a sub-requirement; code for an _open_ sub-issue is a scope violation. If there is no linked issue, skip the Spec axis.
-- **Standards:** `AGENTS.md` (Code Conventions & Common Patterns) and `biome.json` are this repo's documented standards — feed them as the standards source. The skill's built-in smell baseline applies on top, but a documented repo standard always wins.
+- **Standards:** `AGENTS.md` (Code Conventions & Common Patterns), `.oxlintrc.json` and `.oxfmtrc.json` are this repo's documented standards — feed them as the standards source. The skill's built-in smell baseline applies on top, but a documented repo standard always wins.
 
 The skill is read-only and produces a report; it does not edit code. That report — its Standards findings and its Spec findings — is your worklist for the steps below.
 

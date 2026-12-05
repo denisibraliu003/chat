@@ -1,4 +1,5 @@
 import * as path from "node:path";
+
 import { runAgent } from "../agent";
 import { fail, required, sh } from "../lib";
 
@@ -7,15 +8,17 @@ const ISSUE_TITLE = required("ISSUE_TITLE");
 const BRANCH = required("BRANCH");
 
 const result = await runAgent({
-	name: `implement-#${ISSUE_NUMBER}`,
-	promptFile: path.join(import.meta.dirname, "prompt.md"),
-	promptArgs: { ISSUE_NUMBER, ISSUE_TITLE, BRANCH },
+  name: `implement-#${ISSUE_NUMBER}`,
+  promptFile: path.join(import.meta.dirname, "prompt.md"),
+  promptArgs: { ISSUE_NUMBER, ISSUE_TITLE, BRANCH },
 });
 
 const commitsAhead = Number(sh("git rev-list --count main..HEAD").trim());
 if (!commitsAhead) {
-	fail("Agent finished but no commits were made on the branch.");
+  fail("Agent finished but no commits were made on the branch.");
 }
 
-console.log(`\nImplementation produced ${commitsAhead} commit(s) on ${BRANCH}.`);
+console.log(
+  `\nImplementation produced ${commitsAhead} commit(s) on ${BRANCH}.`,
+);
 console.log(`  commits this run: ${result.commits}`);

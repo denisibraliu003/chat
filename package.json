@@ -2,14 +2,22 @@
   "name": "./",
   "version": "0.5.1",
   "description": "A monorepo template built with Bun, Hono, Vite, and React",
-  "author": "Steve Simkins",
-  "license": "MIT",
+  "keywords": [
+    "bun",
+    "hono",
+    "monorepo",
+    "react",
+    "turbo",
+    "vite"
+  ],
   "homepage": "https://github.com/stevedylandev/bhvr",
-  "packageManager": "bun@1.2.4",
+  "license": "MIT",
+  "author": "Steve Simkins",
   "workspaces": [
     "./server",
     "./client",
-    "./shared"
+    "./shared",
+    "./e2e"
   ],
   "scripts": {
     "dev": "turbo dev",
@@ -18,31 +26,30 @@
     "build": "turbo build",
     "build:client": "turbo build --filter=client",
     "build:server": "turbo build --filter=server",
-    "lint": "biome lint .",
+    "lint": "oxlint .",
+    "lint:fix": "oxlint --fix .",
     "type-check": "turbo type-check && tsc -p .factory",
-    "test": "turbo test && bun test --cwd .factory",
-    "check": "bun run lint && bun run type-check && bun run build && bun run test",
-    "postinstall": "turbo build --filter=shared --filter=server",
-    "format": "biome format . --write"
+    "test": "turbo test && vitest run --dir .factory",
+    "check": "turbo run //#quality && bun run type-check && bun run build && bun run test",
+    "postinstall": "lefthook install && turbo build --filter=shared --filter=server",
+    "format": "oxfmt --check .",
+    "format:fix": "oxfmt .",
+    "e2e": "turbo run e2e --filter=e2e"
   },
-  "keywords": [
-    "bun",
-    "hono",
-    "react",
-    "vite",
-    "monorepo",
-    "turbo"
-  ],
+  "dependencies": {
+    "hono": "^4.13.23"
+  },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.9",
     "bun-types": "latest",
+    "lefthook": "^2.3.1",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
     "turbo": "^2.5.5",
+    "vitest": "^5.1.2",
     "zod": "^4.4.3"
   },
   "peerDependencies": {
     "typescript": "^5.7.3"
   },
-  "dependencies": {
-    "hono": "^4.13.23"
-  }
+  "packageManager": "bun@1.2.4"
 }

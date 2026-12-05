@@ -1,0 +1,20 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "useTabs": false,
+  "tabWidth": 2,
+  "singleQuote": false,
+  "printWidth": 80,
+  "sortImports": {},
+  "sortTailwindcss": null,
+  "ignorePatterns": [
+    "**/*.md",
+    "**/*.yml",
+    "**/*.yaml",
+    "**/routeTree.gen.ts",
+    "server/drizzle/meta/**",
+    "**/.agents/**",
+    "**/.claude/**",
+    "**/.heroui-docs/**",
+    "**/dist/**"
+  ]
+}

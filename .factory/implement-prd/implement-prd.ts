@@ -1,4 +1,5 @@
 import * as path from "node:path";
+
 import { runAgent } from "../agent";
 import { required } from "../lib";
 
@@ -9,9 +10,15 @@ const SUB_ISSUE_TITLE = required("SUB_ISSUE_TITLE");
 const BRANCH = required("BRANCH");
 
 const result = await runAgent({
-	name: `implement-prd-#${PRD_NUMBER}-sub-#${SUB_ISSUE_NUMBER}`,
-	promptFile: path.join(import.meta.dirname, "prompt.md"),
-	promptArgs: { PRD_NUMBER, PRD_TITLE, SUB_ISSUE_NUMBER, SUB_ISSUE_TITLE, BRANCH },
+  name: `implement-prd-#${PRD_NUMBER}-sub-#${SUB_ISSUE_NUMBER}`,
+  promptFile: path.join(import.meta.dirname, "prompt.md"),
+  promptArgs: {
+    PRD_NUMBER,
+    PRD_TITLE,
+    SUB_ISSUE_NUMBER,
+    SUB_ISSUE_TITLE,
+    BRANCH,
+  },
 });
 
 // No commit check: an earlier sub-issue run may already have delivered this
