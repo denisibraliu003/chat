@@ -11,7 +11,8 @@ on:
 
 jobs:
   review:
-    if: github.event.label.name == 'agent:review'
+    # Same-repo PRs only: this job checks out and runs the PR head with secrets.
+    if: github.event.label.name == 'agent:review' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 60
     concurrency:
