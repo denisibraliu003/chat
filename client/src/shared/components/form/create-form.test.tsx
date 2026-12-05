@@ -155,37 +155,37 @@ describe("createForm", () => {
 	});
 });
 
-describe("extra fields", () => {
-	function setupExtra(
-		onSubmit: (v: z.infer<typeof extraSchema>) => void,
-		maxLength?: number,
-	) {
-		render(
-			<extra.Form
-				defaultValues={{ bio: "", color: "", tags: [], terms: false }}
-				onSubmit={onSubmit}
-			>
-				<extra.FormTextarea
-					name="bio"
-					label="Bio"
-					rows={3}
-					maxLength={maxLength}
-				/>
-				<extra.FormSelect
-					name="color"
-					label="Color"
-					options={options}
-					placeholder="Choose"
-				/>
-				<extra.FormMultiSelect name="tags" label="Tags" options={options} />
-				<extra.FormCheckbox name="terms">
-					Accept <a href="/terms">terms</a>
-				</extra.FormCheckbox>
-				<extra.FormSubmit>Go</extra.FormSubmit>
-			</extra.Form>,
-		);
-	}
+function setupExtra(
+	onSubmit: (v: z.infer<typeof extraSchema>) => void,
+	maxLength?: number,
+) {
+	render(
+		<extra.Form
+			defaultValues={{ bio: "", color: "", tags: [], terms: false }}
+			onSubmit={onSubmit}
+		>
+			<extra.FormTextarea
+				name="bio"
+				label="Bio"
+				rows={3}
+				maxLength={maxLength}
+			/>
+			<extra.FormSelect
+				name="color"
+				label="Color"
+				options={options}
+				placeholder="Choose"
+			/>
+			<extra.FormMultiSelect name="tags" label="Tags" options={options} />
+			<extra.FormCheckbox name="terms">
+				Accept <a href="/terms">terms</a>
+			</extra.FormCheckbox>
+			<extra.FormSubmit>Go</extra.FormSubmit>
+		</extra.Form>,
+	);
+}
 
+describe("extra fields", () => {
 	test("textarea shows counter only with maxLength", () => {
 		setupExtra(() => {});
 		expect(screen.queryByText("0/20")).toBeNull();

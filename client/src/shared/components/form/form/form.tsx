@@ -5,7 +5,6 @@ import {
 	useAppForm,
 } from "~/shared/components/form/form-context";
 
-// biome-ignore lint/suspicious/noConfusingVoidType: handlers may return nothing
 type SubmitResult = void | string;
 
 export type FormProps<Values> = {

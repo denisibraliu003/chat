@@ -31,7 +31,7 @@ Run from the monorepo root (`..`):
 | `bun run dev:server` | Watch the Bun entry point and emit server declarations with `tsc --watch` plus `tsc-alias --watch`. This does not start the shared watcher. |
 | `bun run dev` | Start the API, Vite client, and shared watcher together. |
 | `bun run build:server` | Build shared first, then type-check and emit the server with `tsc && tsc-alias`. Use `bun run build:client` to check RPC changes against the UI as well. |
-| `bun run lint` | Run Biome across the repository. |
+| `bun run lint` | Run oxlint across the repository (`lint:fix` applies fixes). |
 
 ## Code Conventions & Common Patterns
 
@@ -44,7 +44,7 @@ Run from the monorepo root (`..`):
 
 - `package.json` — server scripts and the `server` and `server/client` export targets.
 - `tsconfig.json` — extends the root strict config, declares the `~/*` path alias, and emits JS plus declarations from `src/` to `dist/` (post-processed by `tsc-alias`).
-- `../turbo.json` and `../biome.json` — workspace build ordering and lint/format rules. Prefer manifests and source over README examples when they disagree.
+- `../turbo.json`, `../.oxlintrc.json` and `../biome.json` — workspace build ordering, lint rules and formatter config. Prefer manifests and source over README examples when they disagree.
 
 ## Runtime/Tooling Preferences
 

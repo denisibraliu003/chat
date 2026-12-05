@@ -21,14 +21,14 @@ export function GoogleButton() {
 					setPending(true);
 					setError(null);
 					try {
-						const { error } = await authClient.signIn.social({
+						const { error: signInError } = await authClient.signIn.social({
 							provider: "google",
 							callbackURL: `${window.location.origin}/`,
 							errorCallbackURL: `${window.location.origin}/sign-in`,
 						});
 						// Keep the button pending while the browser navigates to Google.
-						if (!error) return;
-						setError(authErrorMessage(error));
+						if (!signInError) return;
+						setError(authErrorMessage(signInError));
 					} catch {
 						setError(authErrorMessage(null));
 					}

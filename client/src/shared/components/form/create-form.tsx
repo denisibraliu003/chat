@@ -1,4 +1,3 @@
-// biome-ignore-all lint/correctness/noComponentHookFactories: createForm is a module-scope factory by design
 import type { z } from "zod";
 import { Form, type FormProps } from "~/shared/components/form/form/form";
 import { FormCheckbox } from "~/shared/components/form/form-checkbox/form-checkbox";

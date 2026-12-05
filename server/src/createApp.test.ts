@@ -44,8 +44,8 @@ describe("createApp", () => {
 describe("onError", () => {
 	test("a failing session lookup returns JSON 500 with CORS headers", async () => {
 		const client = new PGlite();
-		const app = await createTestApp(client);
-		const signUp = await app.request("/api/auth/sign-up/email", {
+		const failingApp = await createTestApp(client);
+		const signUp = await failingApp.request("/api/auth/sign-up/email", {
 			method: "POST",
 			headers: { "Content-Type": "application/json", Origin: clientUrl },
 			body: JSON.stringify({
@@ -60,7 +60,7 @@ describe("onError", () => {
 			.join("; ");
 		await client.close();
 
-		const res = await app.request("/api/hello", {
+		const res = await failingApp.request("/api/hello", {
 			headers: { Cookie: cookie, Origin: clientUrl },
 		});
 		expect(res.status).toBe(500);

@@ -4,7 +4,7 @@
 # `bun run check` is the same work in one process. Here it is split across
 # parallel jobs:
 #
-#   static = bun run lint && bun run type-check   (Biome; .factory typecheck)
+#   static = bun run lint && bun run type-check   (oxlint; .factory typecheck)
 #   build  = bun run build                         (shared → server → client;
 #                                                   tsc for every workspace)
 #   test   = bun run test                          (workspace tests via Turbo;

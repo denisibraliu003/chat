@@ -1,0 +1,45 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "typescript",
+    "react",
+    "unicorn",
+    "import",
+    "jsx-a11y",
+    "vitest"
+  ],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error"
+  },
+  "ignorePatterns": [
+    "**/routeTree.gen.ts",
+    "server/drizzle/meta/**",
+    "**/.agents/**",
+    "**/.claude/**",
+    "**/.heroui-docs/**",
+    "**/dist/**"
+  ],
+  "overrides": [
+    {
+      "files": [
+        "client/src/**"
+      ],
+      "rules": {
+        "unicorn/filename-case": [
+          "error",
+          {
+            "case": "kebabCase",
+            "ignore": [
+              "^_+"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "rules": {
+    "react/react-in-jsx-scope": "off",
+    "import/no-unassigned-import": "off"
+  }
+}
