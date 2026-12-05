@@ -1,10 +1,10 @@
 import { If } from "@commonkit/conditional";
 import { getRouteApi } from "@tanstack/react-router";
-import { createForm } from "~/components/shared/form/create-form";
 import { authClient } from "~/lib/auth/auth-client";
 import { useEnterApp } from "~/modules/auth/hooks/use-enter-app";
 import { authErrorMessage } from "~/modules/auth/utils/auth-errors";
 import { signInSchema } from "~/modules/auth/utils/schemas";
+import { createForm } from "~/shared/components/form/create-form";
 
 const route = getRouteApi("/sign-in");
 

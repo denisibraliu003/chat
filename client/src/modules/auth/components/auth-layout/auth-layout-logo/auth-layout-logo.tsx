@@ -1,6 +1,6 @@
 import { Button, Popover } from "@heroui/react";
 import polarMark from "~/assets/polar-mark.svg";
-import { ThemeToggle } from "~/components/shared/theme-toggle/theme-toggle";
+import { ThemeToggle } from "~/shared/components/theme-toggle/theme-toggle";
 
 /** Brand mark; opens the appearance (theme) picker. */
 export function AuthLayoutLogo() {

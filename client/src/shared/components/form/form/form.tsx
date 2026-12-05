@@ -3,7 +3,7 @@ import type { z } from "zod";
 import {
 	SubmitErrorContext,
 	useAppForm,
-} from "~/components/shared/form/form-context";
+} from "~/shared/components/form/form-context";
 
 // biome-ignore lint/suspicious/noConfusingVoidType: handlers may return nothing
 type SubmitResult = void | string;

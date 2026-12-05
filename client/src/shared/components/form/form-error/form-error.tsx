@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { SubmitErrorContext } from "~/components/shared/form/form-context";
+import { SubmitErrorContext } from "~/shared/components/form/form-context";
 
 export function FormError() {
 	const error = useContext(SubmitErrorContext);

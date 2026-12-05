@@ -6,8 +6,8 @@ import {
 	TextArea,
 	TextField,
 } from "@heroui/react";
-import { BoundField } from "~/components/shared/form/bound-field/bound-field";
-import type { StringKeys } from "~/components/shared/form/types";
+import { BoundField } from "~/shared/components/form/bound-field/bound-field";
+import type { StringKeys } from "~/shared/components/form/types";
 
 type FormTextareaProps<Values> = {
 	name: StringKeys<Values>;

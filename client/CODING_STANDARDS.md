@@ -7,12 +7,6 @@ Rules for how `client/src` is laid out and named. They apply to every new or mov
 ```
 src/
   assets/                  imported assets (Vite-processed)
-  components/
-    shared/                feature-agnostic components used by more than one module
-      form/                form kit: create-form.tsx, form-context.ts, types.ts
-        form-input/form-input.tsx
-        …
-      theme-toggle/theme-toggle.tsx
   lib/                     app-wide non-UI setup shared by modules and routes
     api.ts                 typed RPC client for the Hono server
     auth/                  Better Auth client and session query
@@ -24,9 +18,17 @@ src/
       hooks/               hooks owned by this module, one file each (use-enter-app.ts)
       utils/               non-UI helpers, schemas, and their tests
   routes/                  TanStack file routes (thin, see below)
+  shared/                  feature-agnostic code used by more than one module
+    components/
+      form/                form kit: create-form.tsx, form-context.ts, types.ts
+        form-input/form-input.tsx
+        …
+      theme-toggle/theme-toggle.tsx
+    hooks/                 shared hooks, one file each
+    utils/                 shared non-UI helpers
 ```
 
-Create `pages/`, `components/`, `hooks/`, or `utils/` inside a module only when it holds a file; git does not keep empty folders.
+Create `pages/`, `components/`, `hooks/`, or `utils/` inside a module or `shared/` only when it holds a file; git does not keep empty folders.
 
 ## Naming
 
@@ -49,7 +51,7 @@ Create `pages/`, `components/`, `hooks/`, or `utils/` inside a module only when 
   ```
 
   Prefer composing parts (`<AuthLayout.Title>…</AuthLayout.Title>`) over passing content through many props.
-- Feature-agnostic components used by two or more modules go in `components/shared/`. A feature component another module needs stays in its module and is imported by path (home renders `~/modules/auth/components/sign-out-button/sign-out-button`).
+- Feature-agnostic components used by two or more modules go in `shared/components/` (hooks in `shared/hooks/`, helpers in `shared/utils/`). A feature component another module needs stays in its module and is imported by path (home renders `~/modules/auth/components/sign-out-button/sign-out-button`).
 
 ## Conditional rendering
 
@@ -89,5 +91,5 @@ Route files hold only route configuration: `beforeLoad` guards, `validateSearch`
 
 ## Imports
 
-- No `index.ts`, `index.tsx`, or other re-export-only files. Import the file itself: `~/components/shared/form/create-form`.
+- No `index.ts`, `index.tsx`, or other re-export-only files. Import the file itself: `~/shared/components/form/create-form`.
 - Import project files through `~/` (= `src/`). Only same-folder siblings use `./x`.

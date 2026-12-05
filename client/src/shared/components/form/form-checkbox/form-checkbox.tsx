@@ -1,8 +1,8 @@
 import { If } from "@commonkit/conditional";
 import { Checkbox } from "@heroui/react";
 import type { ReactNode } from "react";
-import { BoundField } from "~/components/shared/form/bound-field/bound-field";
-import type { KeysOfType } from "~/components/shared/form/types";
+import { BoundField } from "~/shared/components/form/bound-field/bound-field";
+import type { KeysOfType } from "~/shared/components/form/types";
 
 type FormCheckboxProps<Values> = {
 	name: KeysOfType<Values, boolean>;

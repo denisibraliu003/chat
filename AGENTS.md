@@ -11,7 +11,7 @@ The intended product is **Unified Chat**, a shared inbox across messaging platfo
 
 ## Key Directories
 
-- `client/src/` — layout, naming, and module rules are in `client/CODING_STANDARDS.md`. `routes/` holds thin TanStack file routes (`__root.tsx` owns the layout and router context; `_authenticated.tsx` guards its children); page components live in `modules/<feature>/pages/`, cross-module components in `components/shared/`, and shared auth/API setup in `lib/`.
+- `client/src/` — layout, naming, and module rules are in `client/CODING_STANDARDS.md`. `routes/` holds thin TanStack file routes (`__root.tsx` owns the layout and router context; `_authenticated.tsx` guards its children); page components live in `modules/<feature>/pages/`, cross-module code in `shared/` (`components/`, `hooks/`, `utils/`), and shared auth/API setup in `lib/`.
 - `server/src/` — Hono endpoints in `index.ts`; browser-safe RPC factory in `client.ts`.
 - `shared/src/` — cross-workspace contracts. Re-export public types through `shared/src/index.ts`; `shared/types` is not a package export.
 - `.github/workflows/` — `test.yml` is CI; its `check` job is the required context. `agent-*.yml` and `architecture-review.yml` run Claude Code on labeled issues and PRs (see `docs/agents/triage-labels.md`).

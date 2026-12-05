@@ -1,7 +1,7 @@
 import { If } from "@commonkit/conditional";
 import { Button, type ButtonProps, Spinner } from "@heroui/react";
 import type { ReactNode } from "react";
-import { useFormContext } from "~/components/shared/form/form-context";
+import { useFormContext } from "~/shared/components/form/form-context";
 
 type FormSubmitProps = Pick<ButtonProps, "className" | "variant"> & {
 	children: ReactNode;
