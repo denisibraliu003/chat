@@ -6,6 +6,7 @@ import { type AuthConfig, createAuth } from "~/auth/auth";
 import { requireAuth } from "~/auth/requireAuth";
 import type { Db } from "~/db/db";
 import hello from "~/routes/hello/hello";
+import onboarding from "~/routes/onboarding/onboarding";
 
 export type AppConfig = AuthConfig;
 
@@ -23,7 +24,8 @@ export function createApp({ db, config }: { db: Db; config: AppConfig }) {
     .use(cors({ origin: config.clientUrl, credentials: true }))
     .on(["GET", "POST"], "/auth/*", (c) => auth.handler(c.req.raw))
     .use(requireAuth(auth))
-    .route("/hello", hello);
+    .route("/hello", hello)
+    .route("/onboarding", onboarding(db));
 }
 
 export type AppType = ReturnType<typeof createApp>;

@@ -3,7 +3,7 @@ import { drizzle } from "drizzle-orm/pglite";
 import { migrate } from "drizzle-orm/pglite/migrator";
 
 import { createApp } from "~/createApp";
-import * as schema from "~/db/schema/auth-schema";
+import { schema } from "~/db/db";
 
 import { testConfig } from "./test-config";
 
