@@ -71,7 +71,7 @@ jobs:
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           OUTPUT_DIR: ${{ runner.temp }}
-        run: bun .sandcastle/review/review.ts
+        run: bun .factory/review/review.ts
 
       - name: Push branch (abort cleanly if non-fast-forward)
         id: push

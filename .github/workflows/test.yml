@@ -4,11 +4,11 @@
 # `bun run check` is the same work in one process. Here it is split across
 # parallel jobs:
 #
-#   static = bun run lint && bun run type-check   (Biome; .sandcastle typecheck)
+#   static = bun run lint && bun run type-check   (Biome; .factory typecheck)
 #   build  = bun run build                         (shared → server → client;
 #                                                   tsc for every workspace)
 #   test   = bun run test                          (workspace tests via Turbo;
-#                                                   .sandcastle via bun test)
+#                                                   .factory via bun test)
 #
 # If you add a step to `check`, add it to one of these jobs too.
 #

@@ -94,7 +94,7 @@ jobs:
           PRD_NUMBER: ${{ env.PRD_NUMBER }}
           PRD_TITLE: ${{ env.PRD_TITLE }}
           GH_REPO: ${{ env.GH_REPO }}
-        run: bun .sandcastle/to-issues-prd/to-issues-prd.ts
+        run: bun .factory/to-issues-prd/to-issues-prd.ts
 
       - name: Mark blocked on failure
         if: steps.shape.outputs.mode == 'run' && failure()

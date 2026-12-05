@@ -65,7 +65,7 @@ jobs:
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           OUTPUT_DIR: ${{ runner.temp }}
-        run: bun .sandcastle/update-branch/update-branch.ts
+        run: bun .factory/update-branch/update-branch.ts
 
       - name: Push branch (abort cleanly if non-fast-forward)
         if: success()

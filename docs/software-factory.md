@@ -1,6 +1,6 @@
 # Software factory
 
-GitHub labels hand work to Claude Code. You put a label on an issue or PR; a workflow in `.github/workflows/` picks it up, runs the matching script in `.sandcastle/` on a GitHub Actions runner, pushes commits, and talks back through comments and labels. You stay the reviewer and the one who merges.
+GitHub labels hand work to Claude Code. You put a label on an issue or PR; a workflow in `.github/workflows/` picks it up, runs the matching script in `.factory/` on a GitHub Actions runner, pushes commits, and talks back through comments and labels. You stay the reviewer and the one who merges.
 
 ```mermaid
 flowchart LR
@@ -34,7 +34,7 @@ flowchart LR
 1. Write an issue with enough detail for someone with no context: what to build and how to check it is done. Acceptance criteria as a checklist work well.
 2. Add **`agent:implement`**.
 3. The workflow labels the issue `agent:in-progress`, creates `agent/issue-<n>-<slug>` from `main`, and runs the agent. The agent writes tests first where it can, runs `bun run check`, and commits.
-4. It pushes, opens a **draft PR** with `Closes #<n>`, and adds **`agent:review`** to it.
+4. It pushes, opens a **draft PR** whose description follows the `pr` skill template (Summary, Evidence, Merge Danger) and ends with `Closes #<n>`, and adds **`agent:review`** to it.
 5. The review run uses the `code-review` skill against the issue and `AGENTS.md`, commits any fixes, posts a review with inline comments, and marks the PR **ready for review**.
 6. You read the PR and merge it when `check` is green. Merging closes the issue.
 
@@ -48,7 +48,7 @@ The run refuses (comment, label removed) if the issue is a sub-issue or if an op
    - run **`/to-issues-project <PRD number>`** locally to review the breakdown with Claude before it is published.
 3. Check the sub-issues. Their order under the PRD is the execution order; drag to reorder.
 4. Add **`agent:implement`** to the **PRD**, never to a sub-issue.
-5. Each run implements the first open sub-issue on `agent/prd-<n>-<slug>`, pushes, and closes that sub-issue. The first run opens a draft PR with `Closes #<PRD>`. If sub-issues remain, the run re-adds `agent:implement` to the PRD and the next run starts.
+5. Each run implements the first open sub-issue on `agent/prd-<n>-<slug>`, pushes, and closes that sub-issue. The first run opens a draft PR with `Closes #<PRD>`; every run then rewrites the PR's title and description (the `pr` skill template plus a sub-issue checklist) to cover the whole branch, replacing any manual edits to them. If sub-issues remain, the run re-adds `agent:implement` to the PRD and the next run starts.
 6. When none remain, it adds `agent:review` to the PR. From there it is the same as a single issue.
 
 Nested PRDs (a PRD that is itself a sub-issue, or sub-issues that have sub-issues) are refused.
@@ -81,10 +81,10 @@ Mark the dependency with GitHub's native "blocked by" relation, then add **`agen
 
 ## Changing the factory
 
-- **Prompts**: `.sandcastle/<task>/prompt.md`, and `extraction.md` for the structured result the workflow posts back. Prompt files support `{{ARG}}` placeholders filled by the script and `` !`command` `` blocks run before the agent starts; placeholders inside a command are shell-quoted.
-- **Model, timeouts, output retries**: constants at the top of `.sandcastle/agent.ts`. `runAgent()` there runs `claude --print` on the runner and, when given a schema, validates the agent's last `<output>` block, resuming the session with the error up to twice.
+- **Prompts**: `.factory/<task>/prompt.md`, and `extraction.md` for the structured result the workflow posts back. Prompt files support `{{ARG}}` placeholders filled by the script and `` !`command` `` blocks run before the agent starts; placeholders inside a command are shell-quoted.
+- **Model, timeouts, output retries**: constants at the top of `.factory/agent.ts`. `runAgent()` there runs `claude --print` on the runner and, when given a schema, validates the agent's last `<output>` block, resuming the session with the error up to twice.
 - **What "done" means**: `bun run check` (lint, type-check, build, test). Every agent runs it before committing and CI runs it on every PR, so adding real tests to the workspaces is the most effective way to improve what the factory ships.
-- Run `bun run check` after editing `.sandcastle/`; the scripts are typechecked, and `agent.ts` and `diff-lines` are tested.
+- Run `bun run check` after editing `.factory/`; the scripts are typechecked, and `agent.ts` and `diff-lines` are tested.
 
 ## Safety
 
