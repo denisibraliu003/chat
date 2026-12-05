@@ -1,16 +1,10 @@
 import { describe, expect, test } from "bun:test";
-import { createApp } from "./createApp";
+import { createTestApp, testConfig } from "./testing/testApp";
 
-const clientUrl = "http://localhost:5173";
-const app = createApp({ config: { clientUrl } });
+const clientUrl = testConfig.clientUrl;
+const app = await createTestApp();
 
 describe("createApp", () => {
-	test("GET /api/hello returns the hello payload", async () => {
-		const res = await app.request("/api/hello");
-		expect(res.status).toBe(200);
-		expect(await res.json()).toEqual({ message: "Hello BHVR!", success: true });
-	});
-
 	test("/hello no longer exists", async () => {
 		expect((await app.request("/hello")).status).toBe(404);
 	});

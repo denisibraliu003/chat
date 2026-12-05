@@ -4,6 +4,16 @@ A shared inbox for reading and replying to conversations from multiple messaging
 
 ## Language
 
+### Accounts
+
+**User**:
+The person signed in to Unified Chat. Distinct from a **Platform Identity**, which is an account on a **Platform**.
+_Avoid_: Account, member
+
+**Sign-in Method**:
+One way a **User** signs in, such as email and password or Google. Stored as a Better Auth account row. Not a **Platform Connection**.
+_Avoid_: Account, provider, connection
+
 ### Platform access
 
 **Platform**:

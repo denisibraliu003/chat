@@ -2,13 +2,18 @@
 
 ## Project Overview
 
-This workspace is the Bun/Hono API for the bhvr TypeScript starter. It demonstrates typed HTTP calls from the React client; it does not implement chat, auth, or persistence.
+This workspace is the Bun/Hono API for the bhvr TypeScript starter. It demonstrates typed HTTP calls from the React client; it implements email/password auth (Better Auth) on Neon Postgres via Drizzle; chat is not implemented.
 
 ## Architecture & Data Flow
 
-- `src/index.ts` validates env (`src/env/env.ts`, Zod, fails fast), builds the app with `createApp({ config })` from `src/createApp.ts`, and default-exports `{ port, fetch }` for Bun. The app has an `/api` base path, CORS restricted to `CLIENT_URL` with credentials, and one router per folder (`src/hello/hello.ts`, no index files) mounted with `.route()`. `GET /api/hello` returns JSON typed as `ApiResponse`. Server code reads config only from the env module. Copy `.env.example` to `.env`. The shared contract’s `success` field is the literal `true`.
+- `src/index.ts` validates env (`src/env/env.ts`, Zod, fails fast), builds the app with `createApp({ db, config })` from `src/createApp.ts`, and default-exports `{ port, fetch }` for Bun. The app has an `/api` base path, CORS restricted to `CLIENT_URL` with credentials, and one router per folder (`src/hello/hello.ts`, no index files) mounted with `.route()`. Better Auth is mounted at `/api/auth/*` (`src/auth/auth.ts`; passwords 8–64, account linking off). `requireAuth(auth)` (`src/auth/requireAuth.ts`) sets `user`/`session` or returns 401. `GET /api/hello` requires a session and returns an `ApiResponse` greeting the User by name. Server code reads config only from the env module. Copy `.env.example` to `.env`. The shared contract’s `success` field is the literal `true`.
 - `src/client.ts` derives `AppType` from `createApp`'s return type and exposes `hcWithType` (sends credentials) through `server/client`. Keep its import type-only so the browser does not load server code.
 - `../client/src/routes/index.tsx` calls `client.api.hello.$get()` directly, without a Vite proxy. The URL is `VITE_SERVER_URL` or `http://localhost:3000`. The caller checks `res.ok` before parsing JSON and infers the response type from RPC.
+
+## Database & Env
+
+- Env keys (`.env.example`): `CLIENT_URL`, `PORT`, `DATABASE_URL` (Neon pooled, runtime, prepared statements off), `DATABASE_URL_UNPOOLED` (direct, migrations), `BETTER_AUTH_SECRET` (32+ chars), `BETTER_AUTH_URL` (API origin). Never commit `.env`.
+- From `server/`: `bun run auth:schema` regenerates `src/db/schema/auth-schema.ts` with the Better Auth CLI; `bun run db:generate` writes SQL into committed `drizzle/`; `bun run db:migrate` applies it. Do not use `drizzle-kit push`. After changing auth config, run `auth:schema` then `db:generate`.
 
 ## Key Directories
 
@@ -46,9 +51,8 @@ Use Bun to install and run the API; the root manifest declares `bun@1.2.4`. Upda
 
 ## Testing & QA
 
-- No automated tests, runner, CI workflow, or coverage threshold is configured. Root `bun run test` and `bun run type-check` have no corresponding workspace scripts; use `bun run build:server` for a TypeScript check.
-- With dev running, `curl -fsS http://localhost:3000/api/hello` should return `{"message":"Hello BHVR!","success":true}`. For an end-to-end check, click **Call API** on the client home page and expect **Hello BHVR!** and **Success: true**.
-
+- `bun test` (via Turbo in `bun run check`) builds the app with `createTestApp()` (`src/testing/testApp.ts`): PGlite migrated from `drizzle/` and a fixed config, so no network or secrets. Assert over `app.request()`.
+- Smoke test with dev running: `curl -i http://localhost:3000/api/hello` returns 401. Sign up with `curl -c jar -H 'Content-Type: application/json' -H 'Origin: http://localhost:5173' -d '{"name":"Ada","email":"a@example.com","password":"password123"}' http://localhost:3000/api/auth/sign-up/email`, then `curl -b jar http://localhost:3000/api/hello` returns `{"message":"Hello Ada!","success":true}`.
 
 ## Hono CLI
 

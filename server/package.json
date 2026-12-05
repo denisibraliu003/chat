@@ -16,15 +16,23 @@
 	"scripts": {
 		"build": "tsc",
 		"test": "bun test",
-		"dev": "bun --env-file=.env --watch run src/index.ts & tsc --watch"
+		"dev": "bun --env-file=.env --watch run src/index.ts & tsc --watch",
+		"auth:schema": "bunx @better-auth/cli@latest generate --config src/auth/auth.cli.ts --output src/db/schema/auth-schema.ts -y",
+		"db:generate": "bun --env-file=.env drizzle-kit generate",
+		"db:migrate": "bun --env-file=.env drizzle-kit migrate"
 	},
 	"dependencies": {
+		"better-auth": "^1.7.29",
+		"drizzle-orm": "^0.45.4",
 		"hono": "^4.10.8",
+		"postgres": "^4.2.0",
 		"shared": "workspace:*",
 		"zod": "^4.6.7"
 	},
 	"devDependencies": {
+		"@electric-sql/pglite": "^0.6.1",
 		"@hono/cli": "^0.1.11",
-		"@types/bun": "latest"
+		"@types/bun": "latest",
+		"drizzle-kit": "^0.31.11"
 	}
 }
