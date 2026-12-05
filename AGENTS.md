@@ -55,6 +55,7 @@ Run from the repository root:
 
 - `bun run check` is the full gate; `.github/workflows/test.yml` runs the same scripts as parallel jobs on every PR. The `client` and `server` workspaces run their tests with Vitest (`vitest run`, `test:watch` for watch mode; the client uses happy-dom and reuses `vite.config.ts`), cached per package by `turbo test`. The build typechecks every workspace, `type-check` covers `.factory/`, and `.factory` tests run from the root `test` script. Add workspace tests with Vitest and a `test` script so Turbo picks them up.
 - For asset-only changes, use `bun run build:client --force` when checking the bundle: Turbo's build inputs omit CSS, SVG, and `public/` assets.
+- E2E: `bun run e2e` runs the Playwright suite (`e2e/`, Chromium only) against the built client (`vite preview` on :5173) and `server/src/testing/e2e-server.ts` (Bun, in-memory PGlite, :3000); no secrets needed. Run `bunx playwright install chromium` once in `e2e/`. It is not part of `bun run check`; CI runs it in the `e2e` job, which the required `check` job depends on.
 - Smoke test: start `bun run dev` (needs `server/.env`, see `server/AGENTS.md`). `/api/hello` now requires a session: `curl -i http://localhost:3000/api/hello` returns 401; sign up and call it with the cookie as described in `server/AGENTS.md`. In the browser, open `http://localhost:5173/sign-up` and create an account (you land on `/` signed in, greeted by name); **Sign out** returns to `/sign-in`, where the same credentials sign back in.
 
 ## UI & Theming

@@ -1,0 +1,16 @@
+{
+  "name": "e2e",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "client": "workspace:*",
+    "server": "workspace:*"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0"
+  }
+}

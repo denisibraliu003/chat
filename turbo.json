@@ -77,6 +77,11 @@
       "cache": false,
       "persistent": true
     },
+    "e2e": {
+      "dependsOn": ["^build"],
+      "passThroughEnv": ["PLAYWRIGHT_*"],
+      "outputs": ["playwright-report/**", "test-results/**"]
+    },
     "//#lint": {
       "inputs": ["$TURBO_DEFAULT$", "!**/node_modules/**"],
       "outputs": []

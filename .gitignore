@@ -40,3 +40,7 @@ pnpm-debug.log*
 # Bun
 bun.lockb
 .turbo
+
+# Playwright
+playwright-report
+test-results
