@@ -1,22 +1,21 @@
-import { Hono } from "hono";
-import { cors } from "hono/cors";
-import type { ApiResponse } from "shared";
+import { createDb } from "~/db/db";
+import { parseEnv } from "~/env/env";
+import { createApp } from "./createApp";
 
-export const app = new Hono()
+const env = parseEnv(process.env);
 
-.use(cors())
-
-.get("/", (c) => {
-	return c.text("Hello Hono!");
-})
-
-.get("/hello", async (c) => {
-	const data: ApiResponse = {
-		message: "Hello BHVR!",
-		success: true,
-	};
-
-	return c.json(data, { status: 200 });
+export const app = createApp({
+	db: createDb(env.DATABASE_URL),
+	config: {
+		clientUrl: env.CLIENT_URL,
+		authSecret: env.BETTER_AUTH_SECRET,
+		authBaseUrl: env.BETTER_AUTH_URL,
+		googleClientId: env.GOOGLE_CLIENT_ID,
+		googleClientSecret: env.GOOGLE_CLIENT_SECRET,
+	},
 });
 
-export default app;
+export default {
+	port: env.PORT,
+	fetch: app.fetch,
+};
