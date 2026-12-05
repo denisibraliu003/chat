@@ -7,6 +7,8 @@ const valid = {
 	DATABASE_URL_UNPOOLED: "postgres://direct.example/db",
 	BETTER_AUTH_SECRET: "x".repeat(32),
 	BETTER_AUTH_URL: "http://localhost:3000",
+	GOOGLE_CLIENT_ID: "google-id",
+	GOOGLE_CLIENT_SECRET: "google-secret",
 };
 
 describe("parseEnv", () => {
@@ -29,6 +31,8 @@ describe("parseEnv", () => {
 		"DATABASE_URL_UNPOOLED",
 		"BETTER_AUTH_SECRET",
 		"BETTER_AUTH_URL",
+		"GOOGLE_CLIENT_ID",
+		"GOOGLE_CLIENT_SECRET",
 	])("requires %s", (key) => {
 		const { [key as keyof typeof valid]: _, ...rest } = valid;
 		expect(() => parseEnv(rest)).toThrow(new RegExp(key));

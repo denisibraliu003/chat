@@ -9,5 +9,7 @@ export const auth = createAuth({
 		clientUrl: "http://localhost:5173",
 		authSecret: "cli-only-secret-cli-only-secret-123",
 		authBaseUrl: "http://localhost:3000",
+		googleClientId: "cli",
+		googleClientSecret: "cli",
 	},
 });

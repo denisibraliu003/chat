@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-The intended product is **Unified Chat**, a shared inbox across messaging platforms. Use `GLOSSARY.md` for domain terminology. The running code is still the bhvr TypeScript starter: a React page demonstrates a typed call to a Bun/Hono API. Email/password auth (Better Auth) and Neon Postgres persistence exist on the server; chat is not implemented. The client has `/sign-in` and `/sign-up` pages, a pathless `_authenticated` layout route guard (session held only in React Query under `["session"]`), and a Sign out button on home; Google sign-in UI is pending.
+The intended product is **Unified Chat**, a shared inbox across messaging platforms. Use `GLOSSARY.md` for domain terminology. The running code is still the bhvr TypeScript starter: a React page demonstrates a typed call to a Bun/Hono API. Email/password auth (Better Auth) and Neon Postgres persistence exist on the server; chat is not implemented. The client has `/sign-in` and `/sign-up` pages, a pathless `_authenticated` layout route guard (session held only in React Query under `["session"]`), and a Sign out button on home; both pages offer Continue with Google (`GoogleButton`), and `/sign-in` shows an `?error=` OAuth failure message.
 
 ## Architecture & Data Flow
 

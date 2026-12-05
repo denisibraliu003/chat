@@ -1,5 +1,6 @@
 import { Typography } from "@heroui/react";
 import type { ReactNode } from "react";
+import { GoogleButton } from "./GoogleButton";
 import { ThemeToggle } from "./ThemeToggle";
 
 type AuthLayoutProps = {
@@ -70,6 +71,12 @@ export function AuthLayout({
 						<Typography.Paragraph className="text-muted">
 							{subtitle}
 						</Typography.Paragraph>
+					</div>
+					<GoogleButton />
+					<div className="flex items-center gap-3 text-sm text-muted">
+						<hr className="flex-1 border-border" />
+						<span>or</span>
+						<hr className="flex-1 border-border" />
 					</div>
 					{children}
 				</div>

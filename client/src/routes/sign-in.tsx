@@ -13,6 +13,8 @@ export const Route = createFileRoute("/sign-in")({
 			await context.queryClient.ensureQueryData(sessionQueryOptions);
 		if (session) throw redirect({ to: "/" });
 	},
+	validateSearch: (search: Record<string, unknown>): { error?: string } =>
+		typeof search.error === "string" ? { error: search.error } : {},
 	component: SignIn,
 });
 
@@ -21,6 +23,7 @@ const { Form, FormInput, FormSubmit, FormError } = createForm(signInSchema);
 function SignIn() {
 	const queryClient = useQueryClient();
 	const navigate = useNavigate();
+	const { error: oauthError } = Route.useSearch();
 
 	return (
 		<AuthLayout
@@ -40,6 +43,11 @@ function SignIn() {
 				}}
 			>
 				<FormError />
+				{oauthError && (
+					<p role="alert" className="text-sm text-danger">
+						{authErrorMessage(oauthError)}
+					</p>
+				)}
 				<FormInput
 					name="email"
 					label="Email"

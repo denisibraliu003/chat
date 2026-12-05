@@ -6,6 +6,8 @@ export type AuthConfig = {
 	clientUrl: string;
 	authSecret: string;
 	authBaseUrl: string;
+	googleClientId: string;
+	googleClientSecret: string;
 };
 
 export function createAuth({ db, config }: { db: Db; config: AuthConfig }) {
@@ -19,6 +21,12 @@ export function createAuth({ db, config }: { db: Db; config: AuthConfig }) {
 			minPasswordLength: 8,
 			maxPasswordLength: 64,
 			requireEmailVerification: false,
+		},
+		socialProviders: {
+			google: {
+				clientId: config.googleClientId,
+				clientSecret: config.googleClientSecret,
+			},
 		},
 		account: { accountLinking: { enabled: false } },
 	});

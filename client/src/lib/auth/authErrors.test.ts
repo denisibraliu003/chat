@@ -15,6 +15,12 @@ describe("authErrorMessage", () => {
 		expect(authErrorMessage("account_not_linked")).toContain("password");
 	});
 
+	test("maps other Google callback errors to the generic message", () => {
+		expect(authErrorMessage("access_denied")).toBe(
+			"Something went wrong. Please try again.",
+		);
+	});
+
 	test("never leaks raw server messages", () => {
 		const message = authErrorMessage({
 			code: "SOMETHING_NEW",

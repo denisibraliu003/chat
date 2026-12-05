@@ -94,3 +94,21 @@ describe("GET /api/hello", () => {
 		expect(body.success).toBe(true);
 	});
 });
+
+describe("google sign-in", () => {
+	test("returns a Google authorization redirect with callback URLs", async () => {
+		const res = await post("/api/auth/sign-in/social", {
+			provider: "google",
+			callbackURL: `${testConfig.clientUrl}/`,
+			errorCallbackURL: `${testConfig.clientUrl}/sign-in`,
+		});
+		expect(res.status).toBe(200);
+		const body = await res.json();
+		const url = new URL(body.url);
+		expect(url.host).toBe("accounts.google.com");
+		expect(url.searchParams.get("client_id")).toBe(testConfig.googleClientId);
+		expect(url.searchParams.get("redirect_uri")).toBe(
+			`${testConfig.authBaseUrl}/api/auth/callback/google`,
+		);
+	});
+});

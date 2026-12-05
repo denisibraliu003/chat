@@ -10,6 +10,8 @@ export const app = createApp({
 		clientUrl: env.CLIENT_URL,
 		authSecret: env.BETTER_AUTH_SECRET,
 		authBaseUrl: env.BETTER_AUTH_URL,
+		googleClientId: env.GOOGLE_CLIENT_ID,
+		googleClientSecret: env.GOOGLE_CLIENT_SECRET,
 	},
 });
 
