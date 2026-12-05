@@ -30,7 +30,7 @@
     "type-check": "turbo type-check && tsc -p .factory",
     "test": "turbo test && bun test --cwd .factory",
     "check": "turbo run //#quality && bun run type-check && bun run build && bun run test",
-    "postinstall": "turbo build --filter=shared --filter=server",
+    "postinstall": "lefthook install && turbo build --filter=shared --filter=server",
     "format": "oxfmt --check .",
     "format:fix": "oxfmt ."
   },
@@ -39,6 +39,7 @@
   },
   "devDependencies": {
     "bun-types": "latest",
+    "lefthook": "^2.3.1",
     "oxfmt": "^0.81.0",
     "oxlint": "^1.96.0",
     "turbo": "^2.5.5",

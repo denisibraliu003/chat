@@ -1,0 +1,12 @@
+# Fix and format staged files on every commit. Skip with LEFTHOOK=0.
+pre-commit:
+  piped: true
+  jobs:
+    - name: oxlint
+      glob: "*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}"
+      run: bunx oxlint --fix {staged_files}
+      stage_fixed: true
+    - name: oxfmt
+      glob: "*.{js,jsx,ts,tsx,mjs,cjs,mts,cts,json,css}"
+      run: bunx oxfmt {staged_files}
+      stage_fixed: true

@@ -33,6 +33,7 @@ Run from the repository root:
 
 ## Code Conventions & Common Patterns
 
+- A Lefthook `pre-commit` hook (`lefthook.yml`, installed by `bun install`) runs `oxlint --fix` then `oxfmt` on staged files and re-stages the fixes; it blocks the commit on lint errors it can't fix. It runs no type-check or tests. Skip it for one commit with `LEFTHOOK=0 git commit ...`.
 - Follow `.oxlintrc.json` (oxlint) for lint rules and `.oxfmtrc.json` (oxfmt) for formatting: 2-space indentation, double quotes, and sorted imports. Use PascalCase for components and types, named `Route` exports for route files, and Tailwind utilities for styling.
 - Register endpoints in the chain that defines `app` so their types reach `hcWithType`. Keep the factory's `app` import type-only; use package exports for cross-workspace imports and infer client payloads from RPC rather than duplicating contracts.
 - Inside `client/src` and `server/src`, import project files through `~/` (= that workspace's `src/`), e.g. `~/shared/lib/auth/session`; only same-folder siblings stay `./x`. The server's `tsc-alias` build step rewrites `~/` to relative paths in `dist/`, so the client can read the RPC types.
