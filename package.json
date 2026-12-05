@@ -2,10 +2,17 @@
   "name": "./",
   "version": "0.5.1",
   "description": "A monorepo template built with Bun, Hono, Vite, and React",
-  "author": "Steve Simkins",
-  "license": "MIT",
+  "keywords": [
+    "bun",
+    "hono",
+    "monorepo",
+    "react",
+    "turbo",
+    "vite"
+  ],
   "homepage": "https://github.com/stevedylandev/bhvr",
-  "packageManager": "bun@1.2.4",
+  "license": "MIT",
+  "author": "Steve Simkins",
   "workspaces": [
     "./server",
     "./client",
@@ -29,14 +36,9 @@
     "quality": "turbo run //#quality",
     "quality:fix": "turbo run //#quality:fix"
   },
-  "keywords": [
-    "bun",
-    "hono",
-    "react",
-    "vite",
-    "monorepo",
-    "turbo"
-  ],
+  "dependencies": {
+    "hono": "^4.13.23"
+  },
   "devDependencies": {
     "bun-types": "latest",
     "oxfmt": "^0.81.0",
@@ -47,7 +49,5 @@
   "peerDependencies": {
     "typescript": "^5.7.3"
   },
-  "dependencies": {
-    "hono": "^4.13.23"
-  }
+  "packageManager": "bun@1.2.4"
 }

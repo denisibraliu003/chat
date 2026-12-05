@@ -1,13 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": [
-    "typescript",
-    "react",
-    "unicorn",
-    "import",
-    "jsx-a11y",
-    "vitest"
-  ],
+  "plugins": ["typescript", "react", "unicorn", "import", "jsx-a11y", "vitest"],
   "categories": {
     "correctness": "error",
     "suspicious": "error"
@@ -22,17 +15,13 @@
   ],
   "overrides": [
     {
-      "files": [
-        "client/src/**"
-      ],
+      "files": ["client/src/**"],
       "rules": {
         "unicorn/filename-case": [
           "error",
           {
             "case": "kebabCase",
-            "ignore": [
-              "^_+"
-            ]
+            "ignore": ["^_+"]
           }
         ]
       }

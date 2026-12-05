@@ -1,8 +1,9 @@
-import { StrictMode } from "react";
-import ReactDOM from "react-dom/client";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { RouterProvider, createRouter } from "@tanstack/react-router";
 import { ThemeProvider } from "next-themes";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { StrictMode } from "react";
+import ReactDOM from "react-dom/client";
+
 import "./index.css";
 
 const queryClient = new QueryClient();
@@ -15,35 +16,35 @@ const router = createRouter({ routeTree, context: { queryClient } });
 
 // Register the router instance for type safety
 declare module "@tanstack/react-router" {
-	interface Register {
-		router: typeof router;
-	}
+  interface Register {
+    router: typeof router;
+  }
 }
 
 const rootElement = document.getElementById("root");
 
 if (!rootElement) {
-	throw new Error(
-		"Root element not found. Check if it's in your index.html or if the id is correct.",
-	);
+  throw new Error(
+    "Root element not found. Check if it's in your index.html or if the id is correct.",
+  );
 }
 
 // Render the app
 if (!rootElement.innerHTML) {
-	const root = ReactDOM.createRoot(rootElement);
-	root.render(
-		<StrictMode>
-			<ThemeProvider
-				attribute={["class", "data-theme"]}
-				defaultTheme="system"
-				enableSystem
-				storageKey="theme"
-				disableTransitionOnChange
-			>
-				<QueryClientProvider client={queryClient}>
-					<RouterProvider router={router} />
-				</QueryClientProvider>
-			</ThemeProvider>
-		</StrictMode>,
-	);
+  const root = ReactDOM.createRoot(rootElement);
+  root.render(
+    <StrictMode>
+      <ThemeProvider
+        attribute={["class", "data-theme"]}
+        defaultTheme="system"
+        enableSystem
+        storageKey="theme"
+        disableTransitionOnChange
+      >
+        <QueryClientProvider client={queryClient}>
+          <RouterProvider router={router} />
+        </QueryClientProvider>
+      </ThemeProvider>
+    </StrictMode>,
+  );
 }

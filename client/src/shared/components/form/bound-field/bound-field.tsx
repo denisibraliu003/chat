@@ -1,25 +1,26 @@
 import type { ReactNode } from "react";
+
 import { useFormContext } from "~/shared/components/form/form-context";
 
 type AnyFieldApi<T> = {
-	state: {
-		value: unknown;
-		meta: { isBlurred: boolean; errors: unknown[] };
-	};
-	handleChange: (v: T) => void;
-	handleBlur: () => void;
+  state: {
+    value: unknown;
+    meta: { isBlurred: boolean; errors: unknown[] };
+  };
+  handleChange: (v: T) => void;
+  handleBlur: () => void;
 };
 
 function issueMessages(errors: unknown[]): string[] {
-	return errors.flatMap((e) => {
-		if (!e) return [];
-		if (typeof e === "string") return [e];
-		return typeof e === "object" &&
-			"message" in e &&
-			typeof e.message === "string"
-			? [e.message]
-			: [];
-	});
+  return errors.flatMap((e) => {
+    if (!e) return [];
+    if (typeof e === "string") return [e];
+    return typeof e === "object" &&
+      "message" in e &&
+      typeof e.message === "string"
+      ? [e.message]
+      : [];
+  });
 }
 
 /**
@@ -28,27 +29,27 @@ function issueMessages(errors: unknown[]): string[] {
  * field typing is bypassed here.
  */
 export function BoundField<T>({
-	name,
-	children,
+  name,
+  children,
 }: {
-	name: string;
-	children: (field: AnyFieldApi<T>, messages: string[]) => ReactNode;
+  name: string;
+  children: (field: AnyFieldApi<T>, messages: string[]) => ReactNode;
 }) {
-	const form = useFormContext();
-	const AnyField = form.Field as unknown as (props: {
-		name: string;
-		children: (field: AnyFieldApi<T>) => ReactNode;
-	}) => ReactNode;
-	return (
-		<AnyField name={name}>
-			{(field) => {
-				const attempted = form.state.submissionAttempts > 0;
-				const messages =
-					field.state.meta.isBlurred || attempted
-						? issueMessages(field.state.meta.errors)
-						: [];
-				return children(field, messages);
-			}}
-		</AnyField>
-	);
+  const form = useFormContext();
+  const AnyField = form.Field as unknown as (props: {
+    name: string;
+    children: (field: AnyFieldApi<T>) => ReactNode;
+  }) => ReactNode;
+  return (
+    <AnyField name={name}>
+      {(field) => {
+        const attempted = form.state.submissionAttempts > 0;
+        const messages =
+          field.state.meta.isBlurred || attempted
+            ? issueMessages(field.state.meta.errors)
+            : [];
+        return children(field, messages);
+      }}
+    </AnyField>
+  );
 }
