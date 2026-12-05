@@ -36,13 +36,6 @@
       "skillPath": "skills/engineering/domain-modeling/SKILL.md",
       "computedHash": "ac7f5e4da794edf7939deeef09bce56c3e5d24de32d63c04eea2b8adb8b05880"
     },
-    "grill-me": {
-      "source": "mattpocock/skills",
-      "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-      "sourceType": "github",
-      "skillPath": "skills/productivity/grill-me/SKILL.md",
-      "computedHash": "ab1acb9fbd9eaee03da254abb8a8de228d1e7a07475fe959da4a5eefa34ea4b9"
-    },
     "grill-with-docs": {
       "source": "mattpocock/skills",
       "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
@@ -161,13 +154,6 @@
       "sourceType": "github",
       "skillPath": "skills/productivity/to-questionnaire/SKILL.md",
       "computedHash": "0bcb2b31a45a3d176daa07c16d6532ee7819b802de081090c3fa856702767b13"
-    },
-    "to-spec": {
-      "source": "mattpocock/skills",
-      "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-      "sourceType": "github",
-      "skillPath": "skills/engineering/to-spec/SKILL.md",
-      "computedHash": "eb934b5eda9523c7853a2741544bd4721ee1bea471f5a04f8397827f67bdbdda"
     },
     "to-tickets": {
       "source": "mattpocock/skills",

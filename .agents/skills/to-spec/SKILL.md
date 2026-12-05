@@ -18,6 +18,8 @@ Check with the user that these seams match their expectations.
 
 3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
 
+4. Output the published issue's number and URL, then suggest running `/to-tickets <issue number>` next to break the spec into tracer-bullet tickets, ideally in this same context window so the tickets build on the same thinking. Do not invoke `/to-tickets` yourself.
+
 <spec-template>
 
 ## Problem Statement

@@ -1,5 +1,5 @@
 interface:
   display_name: "Grill Me"
-  short_description: "Sharpen a plan through interview"
+  short_description: "Read-only interview that suggests the next skill"
 policy:
   allow_implicit_invocation: false
