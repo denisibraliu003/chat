@@ -2,7 +2,10 @@ import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 
-import * as schema from "~/db/schema/auth-schema";
+import * as authSchema from "~/db/schema/auth-schema";
+import * as profileSchema from "~/db/schema/profile-schema";
+
+export const schema = { ...authSchema, ...profileSchema };
 
 export type Db = PgDatabase<PgQueryResultHKT, typeof schema>;
 

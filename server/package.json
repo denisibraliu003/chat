@@ -23,6 +23,7 @@
     "db:migrate": "bun --env-file=.env drizzle-kit migrate"
   },
   "dependencies": {
+    "@hono/zod-validator": "^0.9.1",
     "better-auth": "^1.7.29",
     "drizzle-orm": "^0.45.4",
     "hono": "^4.10.8",

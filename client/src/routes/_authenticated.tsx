@@ -1,22 +1,19 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
-import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 
-import { ThemeToggle } from "~/shared/components/theme-toggle/theme-toggle";
 import { sessionQueryOptions } from "~/shared/lib/auth/session";
+import { onboardingStatusQueryOptions } from "~/shared/lib/onboarding-status";
 
 export const Route = createFileRoute("/_authenticated")({
-  beforeLoad: async ({ context }) => {
+  beforeLoad: async ({ context, location }) => {
     const session =
       await context.queryClient.ensureQueryData(sessionQueryOptions);
     if (!session) throw redirect({ to: "/sign-in" });
+
+    const { status } = await context.queryClient.ensureQueryData(
+      onboardingStatusQueryOptions,
+    );
+    if (status === "pending" && !location.pathname.startsWith("/onboarding"))
+      throw redirect({ to: "/onboarding" });
   },
-  component: () => (
-    <>
-      <header className="flex justify-end p-3">
-        <ThemeToggle />
-      </header>
-      <Outlet />
-      <TanStackRouterDevtools />
-    </>
-  ),
+  component: Outlet,
 });
