@@ -8,7 +8,8 @@ on:
 
 jobs:
   implement-pr:
-    if: github.event.label.name == 'agent:implement'
+    # Same-repo PRs only: this job checks out and runs the PR head with secrets.
+    if: github.event.label.name == 'agent:implement' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 60
     # Shared with agent-review.yml — both push to the PR branch.
