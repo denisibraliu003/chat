@@ -1,3 +1,4 @@
+import { Button, Card, Link, Typography } from "@heroui/react";
 import { useMutation } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
@@ -36,7 +37,7 @@ function Index() {
 	});
 
 	return (
-		<div className="max-w-xl mx-auto flex flex-col gap-6 items-center justify-center min-h-screen">
+		<div className="max-w-xl mx-auto flex flex-col gap-6 items-center justify-center flex-1">
 			<a
 				href="https://github.com/stevedylandev/bhvr"
 				target="_blank"
@@ -48,33 +49,28 @@ function Index() {
 					alt="beaver logo"
 				/>
 			</a>
-			<h1 className="text-5xl font-black">bhvr</h1>
-			<h2 className="text-2xl font-bold">Bun + Hono + Vite + React</h2>
-			<p>A typesafe fullstack monorepo</p>
+			<Typography.Heading level={1} className="text-5xl font-black">
+				bhvr
+			</Typography.Heading>
+			<Typography.Heading level={2} className="text-2xl font-bold">
+				Bun + Hono + Vite + React
+			</Typography.Heading>
+			<Typography.Paragraph>A typesafe fullstack monorepo</Typography.Paragraph>
 			<div className="flex items-center gap-4">
-				<button
-					type="button"
-					onClick={() => sendRequest()}
-					className="bg-black text-white px-2.5 py-1.5 rounded-md"
-				>
-					Call API
-				</button>
-				<a
-					target="_blank"
-					href="https://bhvr.dev"
-					className="border-1 border-black text-black px-2.5 py-1.5 rounded-md"
-					rel="noopener"
-				>
+				<Button onPress={() => sendRequest()}>Call API</Button>
+				<Link href="https://bhvr.dev" target="_blank" rel="noopener">
 					Docs
-				</a>
+				</Link>
 			</div>
 			{data && (
-				<pre className="bg-gray-100 p-4 rounded-md">
-					<code>
-						Message: {data.message} <br />
-						Success: {data.success.toString()}
-					</code>
-				</pre>
+				<Card>
+					<Card.Content>
+						<Typography.Code className="block">
+							Message: {data.message} <br />
+							Success: {data.success.toString()}
+						</Typography.Code>
+					</Card.Content>
+				</Card>
 			)}
 		</div>
 	);

@@ -1,1 +1,20 @@
 @import "tailwindcss";
+@import "@heroui/styles";
+
+/* CSS-only pre-hydration fallback: no script in index.html, so paint the
+   canvas from the OS preference until next-themes sets the theme. */
+:root {
+	color-scheme: light dark;
+}
+
+body {
+	background-color: var(--background);
+	color: var(--foreground);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not(.light, .dark) body {
+		background-color: oklch(12% 0.005 285.823);
+		color: oklch(0.9911 0 0);
+	}
+}
