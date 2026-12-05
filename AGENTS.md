@@ -15,7 +15,7 @@ The intended product is **Unified Chat**, a shared inbox across messaging platfo
 - `server/src/` — Hono endpoints in `index.ts`; browser-safe RPC factory in `client.ts`.
 - `shared/src/` — cross-workspace contracts. Re-export public types through `shared/src/index.ts`; `shared/types` is not a package export.
 - `.github/workflows/` — `test.yml` is CI; its `check` job is the required context. `agent-*.yml` and `architecture-review.yml` run Claude Code on labeled issues and PRs (see `docs/agents/triage-labels.md`).
-- `.sandcastle/` — driver scripts (`<task>/<task>.ts`, run with Bun) and prompts for those workflows, on `@ai-hero/sandcastle`.
+- `.sandcastle/` — driver scripts (`<task>/<task>.ts`, run with Bun) and prompts for those workflows. `agent.ts` runs the `claude` CLI headless (installed by each workflow) and validates its `<output>` block with Zod.
 
 ## Development Commands
 

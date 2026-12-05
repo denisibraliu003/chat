@@ -34,7 +34,6 @@
     "turbo"
   ],
   "devDependencies": {
-    "@ai-hero/sandcastle": "^0.16.1",
     "@biomejs/biome": "^2.6.9",
     "bun-types": "latest",
     "turbo": "^2.5.5",

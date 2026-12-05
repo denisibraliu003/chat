@@ -1,13 +1,13 @@
 import * as path from "node:path";
-import { run } from "@ai-hero/sandcastle";
-import { fail, onRunner, required, sh } from "../lib";
+import { runAgent } from "../agent";
+import { fail, required, sh } from "../lib";
 
 const ISSUE_NUMBER = required("ISSUE_NUMBER");
 const ISSUE_TITLE = required("ISSUE_TITLE");
 const BRANCH = required("BRANCH");
 
-const result = await run({
-	...onRunner(`implement-#${ISSUE_NUMBER}`),
+const result = await runAgent({
+	name: `implement-#${ISSUE_NUMBER}`,
 	promptFile: path.join(import.meta.dirname, "prompt.md"),
 	promptArgs: { ISSUE_NUMBER, ISSUE_TITLE, BRANCH },
 });
@@ -18,4 +18,4 @@ if (!commitsAhead) {
 }
 
 console.log(`\nImplementation produced ${commitsAhead} commit(s) on ${BRANCH}.`);
-console.log(`  commits this run: ${result.commits.length}`);
+console.log(`  commits this run: ${result.commits}`);

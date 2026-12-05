@@ -1,6 +1,6 @@
-import { Output, type PromptArgs, run } from "@ai-hero/sandcastle";
 import { z } from "zod";
-import { onRunner, writeOutput } from "./lib";
+import { type PromptArgs, runAgent } from "./agent";
+import { writeOutput } from "./lib";
 
 const PrMetadata = z.object({
 	prTitle: z.string().min(1).max(256),
@@ -13,11 +13,11 @@ export async function writePrMetadata(
 	promptFile: string,
 	promptArgs: PromptArgs,
 ): Promise<void> {
-	const result = await run({
-		...onRunner(name),
+	const result = await runAgent({
+		name,
 		promptFile,
 		promptArgs,
-		output: Output.object({ tag: "output", schema: PrMetadata, maxRetries: 2 }),
+		output: PrMetadata,
 	});
 
 	writeOutput("pr_title.txt", result.output.prTitle);

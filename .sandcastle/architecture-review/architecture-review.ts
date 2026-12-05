@@ -1,8 +1,7 @@
 import * as path from "node:path";
-import { Output } from "@ai-hero/sandcastle";
 import { z } from "zod";
-import { onRunner, writeOutput } from "../lib";
-import { runWithExtraction } from "../run-with-extraction";
+import { runAgent } from "../agent";
+import { writeOutput } from "../lib";
 
 const ArchitectureReviewOutput = z.discriminatedUnion("status", [
 	z.object({
@@ -18,10 +17,10 @@ const ArchitectureReviewOutput = z.discriminatedUnion("status", [
 	}),
 ]);
 
-const result = await runWithExtraction({
-	...onRunner(`architecture-review-${new Date().toISOString().slice(0, 10)}`),
+const result = await runAgent({
+	name: `architecture-review-${new Date().toISOString().slice(0, 10)}`,
 	promptFile: path.join(import.meta.dirname, "prompt.md"),
-	output: Output.object({ tag: "output", schema: ArchitectureReviewOutput, maxRetries: 2 }),
+	output: ArchitectureReviewOutput,
 	extractionPromptFile: path.join(import.meta.dirname, "extraction.md"),
 });
 

@@ -1,9 +1,8 @@
 import { execFileSync } from "node:child_process";
 import * as path from "node:path";
-import { Output } from "@ai-hero/sandcastle";
 import { z } from "zod";
-import { fail, onRunner, required, sh, writeOutput } from "../lib";
-import { runWithExtraction } from "../run-with-extraction";
+import { runAgent } from "../agent";
+import { fail, required, sh, writeOutput } from "../lib";
 
 const PR_NUMBER = required("PR_NUMBER");
 const BRANCH = required("BRANCH");
@@ -31,15 +30,11 @@ if (conflicts.length === 0) {
 
 console.log(`Merge produced conflicts in ${conflicts.length} file(s) — invoking agent.`);
 
-const result = await runWithExtraction({
-	...onRunner(`update-branch-pr-${PR_NUMBER}`),
+const result = await runAgent({
+	name: `update-branch-pr-${PR_NUMBER}`,
 	promptFile: path.join(import.meta.dirname, "prompt.md"),
 	promptArgs: { PR_NUMBER, BRANCH, BASE_REF },
-	output: Output.object({
-		tag: "output",
-		schema: z.object({ comment: z.string().min(1) }),
-		maxRetries: 2,
-	}),
+	output: z.object({ comment: z.string().min(1) }),
 	extractionPromptFile: path.join(import.meta.dirname, "extraction.md"),
 });
 

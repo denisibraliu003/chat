@@ -1,15 +1,14 @@
 import * as path from "node:path";
-import { Output } from "@ai-hero/sandcastle";
 import { z } from "zod";
+import { runAgent } from "../agent";
 import { anchoredInDiff } from "../diff-lines";
-import { fail, onRunner, required, safeSh, sh, writeOutput } from "../lib";
+import { fail, required, safeSh, sh, writeOutput } from "../lib";
 import {
 	fetchPrConversation,
 	InlineComment,
 	repliesToKnownThreads,
 	ThreadReply,
 } from "../pr-conversation";
-import { runWithExtraction } from "../run-with-extraction";
 
 const PR_NUMBER = required("PR_NUMBER");
 const BRANCH = required("BRANCH");
@@ -22,17 +21,17 @@ const ImplementPrOutput = z.object({
 
 const conversation = fetchPrConversation(PR_NUMBER);
 
-const result = await runWithExtraction({
-	...onRunner(`implement-pr-${PR_NUMBER}`),
+const result = await runAgent({
+	name: `implement-pr-${PR_NUMBER}`,
 	promptFile: path.join(import.meta.dirname, "prompt.md"),
 	promptArgs: { PR_NUMBER, BRANCH, ...conversation.promptArgs },
-	output: Output.object({ tag: "output", schema: ImplementPrOutput, maxRetries: 2 }),
+	output: ImplementPrOutput,
 	extractionPromptFile: path.join(import.meta.dirname, "extraction.md"),
 });
 
 const { threadReplies, newInlineComments, topLevelComments } = result.output;
 if (
-	result.commits.length === 0 &&
+	result.commits === 0 &&
 	threadReplies.length + newInlineComments.length + topLevelComments.length === 0
 ) {
 	fail("Agent produced no commits and no replies for the unresolved feedback.");
@@ -54,10 +53,10 @@ writeOutput(
 	),
 );
 writeOutput("implement_top_level_comments.json", JSON.stringify(topLevelComments, null, 2));
-writeOutput("has_commits.txt", result.commits.length > 0 ? "true" : "false");
+writeOutput("has_commits.txt", result.commits > 0 ? "true" : "false");
 
 console.log("\nImplement-PR complete.");
-console.log(`  commits this run: ${result.commits.length}`);
+console.log(`  commits this run: ${result.commits}`);
 console.log(`  thread replies: ${replies.length}`);
 console.log(`  new inline comments: ${inline.length}`);
 console.log(`  top-level comments: ${topLevelComments.length}`);

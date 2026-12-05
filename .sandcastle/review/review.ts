@@ -1,15 +1,14 @@
 import * as path from "node:path";
-import { Output } from "@ai-hero/sandcastle";
 import { z } from "zod";
+import { runAgent } from "../agent";
 import { anchoredInDiff } from "../diff-lines";
-import { onRunner, required, safeSh, sh, writeOutput } from "../lib";
+import { required, safeSh, sh, writeOutput } from "../lib";
 import {
 	fetchPrConversation,
 	InlineComment,
 	repliesToKnownThreads,
 	ThreadReply,
 } from "../pr-conversation";
-import { runWithExtraction } from "../run-with-extraction";
 
 const PR_NUMBER = required("PR_NUMBER");
 const BRANCH = required("BRANCH");
@@ -22,11 +21,11 @@ const ReviewOutput = z.object({
 
 const conversation = fetchPrConversation(PR_NUMBER);
 
-const result = await runWithExtraction({
-	...onRunner(`review-pr-${PR_NUMBER}`),
+const result = await runAgent({
+	name: `review-pr-${PR_NUMBER}`,
 	promptFile: path.join(import.meta.dirname, "prompt.md"),
 	promptArgs: { PR_NUMBER, BRANCH, ...conversation.promptArgs },
-	output: Output.object({ tag: "output", schema: ReviewOutput, maxRetries: 2 }),
+	output: ReviewOutput,
 	extractionPromptFile: path.join(import.meta.dirname, "extraction.md"),
 });
 
@@ -49,7 +48,7 @@ writeOutput(
 writeOutput("replies.json", JSON.stringify(replies, null, 2));
 
 console.log("\nReview complete.");
-console.log(`  verdict: ${result.commits.length > 0 ? "improved" : "clean"}`);
-console.log(`  commits: ${result.commits.length}`);
+console.log(`  verdict: ${result.commits > 0 ? "improved" : "clean"}`);
+console.log(`  commits: ${result.commits}`);
 console.log(`  inline comments: ${inline.length}`);
 console.log(`  replies: ${replies.length}`);

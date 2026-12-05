@@ -1,8 +1,8 @@
 import { execFileSync } from "node:child_process";
 import * as path from "node:path";
-import { Output, run } from "@ai-hero/sandcastle";
 import { z } from "zod";
-import { onRunner, required } from "../lib";
+import { runAgent } from "../agent";
+import { required } from "../lib";
 
 const PRD_NUMBER = required("PRD_NUMBER");
 const PRD_TITLE = required("PRD_TITLE");
@@ -14,15 +14,11 @@ const Slice = z.object({
 	acceptanceCriteria: z.array(z.string().min(1)).min(1),
 });
 
-const result = await run({
-	...onRunner(`to-issues-prd-#${PRD_NUMBER}`),
+const result = await runAgent({
+	name: `to-issues-prd-#${PRD_NUMBER}`,
 	promptFile: path.join(import.meta.dirname, "prompt.md"),
 	promptArgs: { PRD_NUMBER, PRD_TITLE },
-	output: Output.object({
-		tag: "output",
-		schema: z.object({ slices: z.array(Slice).min(1) }),
-		maxRetries: 2,
-	}),
+	output: z.object({ slices: z.array(Slice).min(1) }),
 });
 
 const { slices } = result.output;
