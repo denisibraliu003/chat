@@ -81,10 +81,10 @@ Mark the dependency with GitHub's native "blocked by" relation, then add **`agen
 
 ## Changing the factory
 
-- **Prompts**: `.sandcastle/<task>/prompt.md`, and `extraction.md` for the structured result the workflow posts back. Prompt files support `{{ARG}}` placeholders filled by the script and `` !`command` `` blocks run before the agent starts.
-- **Model**: `onRunner()` in `.sandcastle/lib.ts`.
+- **Prompts**: `.sandcastle/<task>/prompt.md`, and `extraction.md` for the structured result the workflow posts back. Prompt files support `{{ARG}}` placeholders filled by the script and `` !`command` `` blocks run before the agent starts; placeholders inside a command are shell-quoted.
+- **Model, timeouts, output retries**: constants at the top of `.sandcastle/agent.ts`. `runAgent()` there runs `claude --print` on the runner and, when given a schema, validates the agent's last `<output>` block, resuming the session with the error up to twice.
 - **What "done" means**: `bun run check` (lint, type-check, build, test). Every agent runs it before committing and CI runs it on every PR, so adding real tests to the workspaces is the most effective way to improve what the factory ships.
-- Run `bun run check` after editing `.sandcastle/`; the scripts are typechecked and `diff-lines` is tested.
+- Run `bun run check` after editing `.sandcastle/`; the scripts are typechecked, and `agent.ts` and `diff-lines` are tested.
 
 ## Safety
 
