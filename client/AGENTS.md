@@ -28,7 +28,7 @@ Run from the monorepo root (`..`):
 | `bun run build:client` | Build dependencies, then type-check and bundle the client. Add `--force` for asset-only verification; Turbo's build inputs omit CSS, SVG, and `public/` assets. |
 | `bun run lint` | Run oxlint across the repo (`lint:fix` applies fixes). |
 | `bun run format` | Check formatting with oxfmt (2-space indentation); writes nothing. `format:fix` rewrites files. |
-| `bun run quality` | Lint and format checks in parallel; `quality:fix` fixes both. |
+| `bunx turbo run //#quality` | Lint and format checks in parallel; `//#quality:fix` fixes both. |
 
 ## Code Conventions & Common Patterns
 

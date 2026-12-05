@@ -28,7 +28,7 @@ Run from the repository root:
 | `bun run build` | Build `shared` → `server` → `client`. Use `bun run build:client` or `bun run build:server` for narrower builds that still include dependencies. |
 | `bun run lint` | Run oxlint (`lint:fix` applies fixes). It skips vendored `.agents/`, `.claude/`, and `.heroui-docs/`. |
 | `bun run format` | Check formatting with oxfmt (2-space indentation, double quotes, sorted imports; JS/TS/JSON/CSS only); writes nothing. `format:fix` rewrites files. |
-| `bun run quality` | Run lint and format checks in parallel; `quality:fix` runs `lint:fix` then `format:fix`. |
+| `bunx turbo run //#quality` | Run lint and format checks in parallel; `//#quality:fix` runs `lint:fix` then `format:fix`. |
 | `bun run check` | Lint, type-check, build, and test: the gate CI and agents run before committing. |
 
 ## Code Conventions & Common Patterns

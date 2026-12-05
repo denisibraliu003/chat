@@ -4,7 +4,7 @@
 # `bun run check` is the same work in one process. Here it is split across
 # parallel jobs:
 #
-#   static = bun run quality && bun run type-check   (oxlint + oxfmt; .factory typecheck)
+#   static = turbo run //#quality && bun run type-check  (oxlint + oxfmt; .factory typecheck)
 #   build  = bun run build                         (shared → server → client;
 #                                                   tsc for every workspace)
 #   test   = bun run test                          (workspace tests via Turbo;
@@ -69,7 +69,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
-      - run: bun run quality
+      - run: bunx turbo run //#quality
       - run: bun run type-check
 
   build:

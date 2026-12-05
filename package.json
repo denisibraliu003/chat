@@ -29,12 +29,10 @@
     "lint:fix": "oxlint --fix .",
     "type-check": "turbo type-check && tsc -p .factory",
     "test": "turbo test && bun test --cwd .factory",
-    "check": "bun run quality && bun run type-check && bun run build && bun run test",
+    "check": "turbo run //#quality && bun run type-check && bun run build && bun run test",
     "postinstall": "turbo build --filter=shared --filter=server",
     "format": "oxfmt --check .",
-    "format:fix": "oxfmt .",
-    "quality": "turbo run //#quality",
-    "quality:fix": "turbo run //#quality:fix"
+    "format:fix": "oxfmt ."
   },
   "dependencies": {
     "hono": "^4.13.23"
