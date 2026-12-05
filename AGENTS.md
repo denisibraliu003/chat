@@ -6,7 +6,7 @@ The intended product is **Unified Chat**, a shared inbox across messaging platfo
 
 ## Architecture & Data Flow
 
-- **Call API** on `/` triggers a React Query mutation that calls `client.hello.$get()`. The browser talks directly to the CORS-enabled Hono server, not through Vite. Set `VITE_SERVER_URL` in the shell or `client/.env.local` to change the API origin from `http://localhost:3000`.
+- **Call API** on `/` triggers a React Query mutation that calls `client.api.hello.$get()`. The browser talks directly to the CORS-enabled Hono server, not through Vite. Set `VITE_SERVER_URL` in the shell or `client/.env.local` to change the API origin from `http://localhost:3000`.
 - Hono returns `ApiResponse` from `shared`. The `server/client` factory `hcWithType` derives RPC types from the exported Hono app. Both package exports resolve to compiled JS and declarations in `dist/`; rebuild upstream if the client sees stale types.
 
 ## Key Directories
@@ -51,7 +51,7 @@ Run from the repository root:
 
 - `bun run check` is the full gate; `.github/workflows/test.yml` runs the same scripts as parallel jobs on every PR. Workspaces implement no `test` or `type-check` task yet, so `turbo test`/`turbo type-check` are no-ops; the build typechecks every workspace, `type-check` covers `.factory/`, and `bun test --cwd .factory` runs its tests (Bun 1.2.4, the pinned version, rejects `bun test ./.factory` and skips dot-directories when scanning). Add workspace tests with `bun test` and a `test` script so Turbo picks them up.
 - For asset-only changes, use `bun run build:client --force` when checking the bundle: Turbo's build inputs omit CSS, SVG, and `public/` assets.
-- Smoke test: start `bun run dev`, then run `curl -fsS http://localhost:3000/hello` and expect `{"message":"Hello BHVR!","success":true}`. Open the URL printed by Vite and click **Call API**; expect `Message: Hello BHVR!` and `Success: true`.
+- Smoke test: start `bun run dev`, then run `curl -fsS http://localhost:3000/api/hello` and expect `{"message":"Hello BHVR!","success":true}`. Open the URL printed by Vite and click **Call API**; expect `Message: Hello BHVR!` and `Success: true`.
 
 ## UI & Theming
 

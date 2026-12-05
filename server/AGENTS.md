@@ -6,9 +6,9 @@ This workspace is the Bun/Hono API for the bhvr TypeScript starter. It demonstra
 
 ## Architecture & Data Flow
 
-- `src/index.ts` exports one Hono `app` by name and as default for Bun. Global CORS runs before the handlers: `GET /` returns text and `GET /hello` returns JSON typed as `ApiResponse`. The shared contract’s `success` field is the literal `true`, not a boolean error flag.
-- `src/client.ts` derives `AppType` from the chained app and exposes `hcWithType` through `server/client`. Keep its `app` import type-only so the browser does not load server code.
-- `../client/src/routes/index.tsx` calls `client.hello.$get()` directly, without a Vite proxy. The URL is `VITE_SERVER_URL` or `http://localhost:3000`. The caller checks `res.ok` before parsing JSON and infers the response type from RPC.
+- `src/index.ts` validates env (`src/env/env.ts`, Zod, fails fast), builds the app with `createApp({ config })` from `src/createApp.ts`, and default-exports `{ port, fetch }` for Bun. The app has an `/api` base path, CORS restricted to `CLIENT_URL` with credentials, and one router per folder (`src/hello/hello.ts`, no index files) mounted with `.route()`. `GET /api/hello` returns JSON typed as `ApiResponse`. Server code reads config only from the env module. Copy `.env.example` to `.env`. The shared contract’s `success` field is the literal `true`.
+- `src/client.ts` derives `AppType` from `createApp`'s return type and exposes `hcWithType` (sends credentials) through `server/client`. Keep its import type-only so the browser does not load server code.
+- `../client/src/routes/index.tsx` calls `client.api.hello.$get()` directly, without a Vite proxy. The URL is `VITE_SERVER_URL` or `http://localhost:3000`. The caller checks `res.ok` before parsing JSON and infers the response type from RPC.
 
 ## Key Directories
 
@@ -32,7 +32,7 @@ Run from the monorepo root (`..`):
 
 - Register RPC-visible endpoints in the chain that defines `app`, with inline handlers that return `c.text` or `c.json`. Detached route registrations do not update the exported RPC type.
 - Import contracts with `import type` from `shared`, not `shared/types` or sibling source paths. Use PascalCase for types, camelCase for functions, tabs, and double quotes.
-- Handlers are stateless; there is no DI container, custom error envelope, or async I/O pattern. `/hello` is declared `async` but performs no I/O. Unhandled errors use Hono defaults.
+- Handlers are stateless; there is no DI container, custom error envelope, or async I/O pattern. Unhandled errors use Hono defaults.
 
 ## Important Files
 
@@ -47,7 +47,7 @@ Use Bun to install and run the API; the root manifest declares `bun@1.2.4`. Upda
 ## Testing & QA
 
 - No automated tests, runner, CI workflow, or coverage threshold is configured. Root `bun run test` and `bun run type-check` have no corresponding workspace scripts; use `bun run build:server` for a TypeScript check.
-- With dev running, `curl -fsS http://localhost:3000/hello` should return `{"message":"Hello BHVR!","success":true}`. For an end-to-end check, click **Call API** on the client home page and expect **Hello BHVR!** and **Success: true**.
+- With dev running, `curl -fsS http://localhost:3000/api/hello` should return `{"message":"Hello BHVR!","success":true}`. For an end-to-end check, click **Call API** on the client home page and expect **Hello BHVR!** and **Success: true**.
 
 
 ## Hono CLI

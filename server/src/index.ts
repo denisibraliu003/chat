@@ -1,22 +1,11 @@
-import { Hono } from "hono";
-import { cors } from "hono/cors";
-import type { ApiResponse } from "shared";
+import { createApp } from "./createApp";
+import { parseEnv } from "./env/env";
 
-export const app = new Hono()
+const env = parseEnv(process.env);
 
-.use(cors())
+export const app = createApp({ config: { clientUrl: env.CLIENT_URL } });
 
-.get("/", (c) => {
-	return c.text("Hello Hono!");
-})
-
-.get("/hello", async (c) => {
-	const data: ApiResponse = {
-		message: "Hello BHVR!",
-		success: true,
-	};
-
-	return c.json(data, { status: 200 });
-});
-
-export default app;
+export default {
+	port: env.PORT,
+	fetch: app.fetch,
+};

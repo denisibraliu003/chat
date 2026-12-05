@@ -59,7 +59,7 @@ app.get('/', (c) => {
   return c.text('Hello Hono!')
 })
 
-app.get('/hello', async (c) => {
+app.get('/api/hello', async (c) => {
 
   const data: ApiResponse = {
     message: "Hello BHVR!",
@@ -112,7 +112,7 @@ function App() {
 
   async function sendRequest() {
     try {
-      const req = await fetch(`${SERVER_URL}/hello`)
+      const req = await fetch(`${SERVER_URL}/api/hello`)
       const res: ApiResponse = await req.json()
       setData(res)
     } catch (error) {

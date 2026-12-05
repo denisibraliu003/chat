@@ -11,7 +11,7 @@ export const Route = createFileRoute("/")({
 
 const SERVER_URL = import.meta.env.VITE_SERVER_URL || "http://localhost:3000";
 
-type ResponseType = Awaited<ReturnType<typeof client.hello.$get>>;
+type ResponseType = Awaited<ReturnType<typeof client.api.hello.$get>>;
 
 const client = hcWithType(SERVER_URL);
 
@@ -23,7 +23,7 @@ function Index() {
 	const { mutate: sendRequest } = useMutation({
 		mutationFn: async () => {
 			try {
-				const res = await client.hello.$get();
+				const res = await client.api.hello.$get();
 				if (!res.ok) {
 					console.log("Error fetching data");
 					return;
