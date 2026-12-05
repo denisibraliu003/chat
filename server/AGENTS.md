@@ -6,7 +6,7 @@ This workspace is the Bun/Hono API for the bhvr TypeScript starter. It demonstra
 
 ## Architecture & Data Flow
 
-- `src/index.ts` validates env (`src/env/env.ts`, Zod, fails fast), builds the app with `createApp({ db, config })` from `src/createApp.ts`, and default-exports `{ port, fetch }` for Bun. The app has an `/api` base path, CORS restricted to `CLIENT_URL` with credentials, and one router per folder (`src/hello/hello.ts`, no index files) mounted with `.route()`. Better Auth is mounted at `/api/auth/*` (`src/auth/auth.ts`; passwords 8–64, Google as the only social provider, account linking off). `requireAuth(auth)` (`src/auth/requireAuth.ts`) sets `user`/`session` or returns 401. `GET /api/hello` requires a session and returns an `ApiResponse` greeting the User by name. Server code reads config only from the env module. Copy `.env.example` to `.env`. The shared contract’s `success` field is the literal `true`.
+- `src/index.ts` validates env (`src/env/env.ts`, Zod, fails fast), builds the app with `createApp({ db, config })` from `src/createApp.ts`, and default-exports `{ port, fetch }` for Bun. The app has an `/api` base path, CORS restricted to `CLIENT_URL` with credentials, and one router per folder under `src/routes/` (`src/routes/hello/hello.ts`, file named after its folder, no index files) mounted with `.route()`. Better Auth is mounted at `/api/auth/*` (`src/auth/auth.ts`; passwords 8–64, Google as the only social provider, account linking off) and is the only public route. `createApp` registers `requireAuth(auth)` (`src/auth/requireAuth.ts`) once, after the Better Auth handler and before every router: it sets `user`/`session` or returns 401, so every other `/api` path requires a session. Build routers with `createRouter()` from the same file so handlers can read `c.var.user`; mount them after the guard and never attach the guard per router. `GET /api/hello` (a placeholder router) returns an `ApiResponse` greeting the User by name. Server code reads config only from the env module. Copy `.env.example` to `.env`. The shared contract’s `success` field is the literal `true`.
 - `src/client.ts` derives `AppType` from `createApp`'s return type and exposes `hcWithType` (sends credentials) through `server/client`. Keep its import type-only so the browser does not load server code.
 - `../client/src/routes/_authenticated/index.tsx` calls `client.api.hello.$get()` directly, without a Vite proxy. The URL is `VITE_SERVER_URL` or `http://localhost:3000`. The caller checks `res.ok` before parsing JSON and infers the response type from RPC.
 
@@ -37,7 +37,7 @@ Run from the monorepo root (`..`):
 
 - Register RPC-visible endpoints in the chain that defines `app`, with inline handlers that return `c.text` or `c.json`. Detached route registrations do not update the exported RPC type.
 - Import contracts with `import type` from `shared`, not `shared/types` or sibling source paths. Use PascalCase for types, camelCase for functions, tabs, and double quotes.
-- Handlers are stateless; there is no DI container, custom error envelope, or async I/O pattern. Unhandled errors use Hono defaults.
+- Handlers are stateless; there is no DI container. `createApp`'s `onError` passes `HTTPException` responses through and turns any other thrown error into a logged `{ "message": "Internal Server Error" }` JSON 500.
 
 ## Important Files
 

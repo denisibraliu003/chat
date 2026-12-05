@@ -12,8 +12,8 @@ export const testConfig = {
 	googleClientSecret: "test-google-client-secret",
 };
 
-export async function createTestApp() {
-	const db = drizzle(new PGlite(), { schema });
+export async function createTestApp(client = new PGlite()) {
+	const db = drizzle(client, { schema });
 	await migrate(db, { migrationsFolder: `${import.meta.dir}/../../drizzle` });
 	return createApp({ db, config: testConfig });
 }
