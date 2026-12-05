@@ -2,16 +2,16 @@
 
 ## Project Overview
 
-The intended product is **Unified Chat**, a shared inbox across messaging platforms. Use `GLOSSARY.md` for domain terminology. The running code is still the bhvr TypeScript starter: a React page demonstrates a typed call to a Bun/Hono API. Email/password auth (Better Auth) and Neon Postgres persistence exist on the server; chat is not implemented. The client has `/sign-in` and `/sign-up` pages, a pathless `_authenticated` layout route guard (session held only in React Query under `["session"]`), and a Sign out button on home; both pages offer Continue with Google (`GoogleButton`), and `/sign-in` shows an `?error=` OAuth failure message.
+The intended product is **Unified Chat**, a shared inbox across messaging platforms. Use `GLOSSARY.md` for domain terminology. The running code is still the bhvr TypeScript starter: a React page demonstrates a typed call to a Bun/Hono API. Email/password auth (Better Auth) and Neon Postgres persistence exist on the server; chat is not implemented. The client has `/sign-in` and `/sign-up` pages, a pathless `_authenticated` layout route guard (session held only in React Query under `["session"]`), and a Sign out button on home; both pages offer Sign in with Google (`GoogleButton`), and `/sign-in` shows an `?error=` OAuth failure message.
 
 ## Architecture & Data Flow
 
-- Home (`/`, under `_authenticated`) runs a React Query query that calls `client.api.hello.$get()` (in `client/src/lib/auth/api.ts`) and shows the greeting. The browser talks directly to the CORS-enabled Hono server, not through Vite. Set `VITE_SERVER_URL` in the shell or `client/.env.local` to change the API origin from `http://localhost:3000`.
+- Home (`/`, under `_authenticated`) runs a React Query query that calls `client.api.hello.$get()` (client in `client/src/lib/api.ts`) and shows the greeting. The browser talks directly to the CORS-enabled Hono server, not through Vite. Set `VITE_SERVER_URL` in the shell or `client/.env.local` to change the API origin from `http://localhost:3000`.
 - Hono returns `ApiResponse` from `shared`. The `server/client` factory `hcWithType` derives RPC types from the exported Hono app. Both package exports resolve to compiled JS and declarations in `dist/`; rebuild upstream if the client sees stale types.
 
 ## Key Directories
 
-- `client/src/routes/` — TanStack file routes: `__root.tsx` owns the layout and router context; `_authenticated.tsx` guards its children; `_authenticated/index.tsx` owns `/`; `sign-in.tsx` owns `/sign-in`.
+- `client/src/` — layout, naming, and module rules are in `client/CODING_STANDARDS.md`. `routes/` holds thin TanStack file routes (`__root.tsx` owns the layout and router context; `_authenticated.tsx` guards its children); page components live in `modules/<feature>/pages/`, cross-module components in `components/shared/`, and shared auth/API setup in `lib/`.
 - `server/src/` — Hono endpoints in `index.ts`; browser-safe RPC factory in `client.ts`.
 - `shared/src/` — cross-workspace contracts. Re-export public types through `shared/src/index.ts`; `shared/types` is not a package export.
 - `.github/workflows/` — `test.yml` is CI; its `check` job is the required context. `agent-*.yml` and `architecture-review.yml` run Claude Code on labeled issues and PRs (see `docs/agents/triage-labels.md`).

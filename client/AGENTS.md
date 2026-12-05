@@ -12,7 +12,7 @@ This workspace is the React/Vite frontend for the bhvr TypeScript starter. Its h
 
 ## Key Directories
 
-- `src/routes/` — TanStack file routes: `__root.tsx` is the layout and `index.tsx` handles `/`.
+- `src/` layout, naming, and module rules: `CODING_STANDARDS.md`. `src/routes/` holds thin TanStack file routes; pages live in `src/modules/<feature>/pages/`, cross-module components in `src/components/shared/`, and shared auth/API setup in `src/lib/`.
 - `src/assets/` — imported assets processed by Vite; `public/` contains files served as-is.
 - `dist/` — generated production bundle; edit source files instead.
 
