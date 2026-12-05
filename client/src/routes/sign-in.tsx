@@ -15,6 +15,7 @@ export const Route = createFileRoute("/sign-in")({
 	},
 	validateSearch: (search: Record<string, unknown>): { error?: string } =>
 		typeof search.error === "string" ? { error: search.error } : {},
+	head: () => ({ meta: [{ title: "Sign in | Unified Chat" }] }),
 	component: SignIn,
 });
 
@@ -28,12 +29,13 @@ function SignIn() {
 	return (
 		<AuthLayout
 			title="Welcome back"
-			subtitle="Sign in to your Unified Chat account"
+			subtitle="Sign in to your account."
 			switchPrompt="Don't have an account?"
 			switchLabel="Sign up"
 			switchHref="/sign-up"
 		>
 			<Form
+				className="flex flex-col gap-2"
 				defaultValues={{ email: "", password: "" }}
 				onSubmit={async (values) => {
 					const { error } = await authClient.signIn.email(values);
@@ -53,16 +55,23 @@ function SignIn() {
 				<FormInput
 					name="email"
 					label="Email"
+					placeholder="Email"
 					type="email"
 					autoComplete="email"
 				/>
 				<FormInput
 					name="password"
 					label="Password"
+					placeholder="Password"
 					type="password"
 					autoComplete="current-password"
 				/>
-				<FormSubmit>Sign in</FormSubmit>
+				<FormSubmit
+					variant="tertiary"
+					className="h-11 w-full rounded-full border border-border font-medium md:h-10"
+				>
+					Sign in with email
+				</FormSubmit>
 			</Form>
 		</AuthLayout>
 	);

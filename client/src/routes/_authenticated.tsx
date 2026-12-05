@@ -1,4 +1,5 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
+import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 import { ThemeToggle } from "~/components/ThemeToggle";
 import { sessionQueryOptions } from "~/lib/auth/session";
 
@@ -14,6 +15,7 @@ export const Route = createFileRoute("/_authenticated")({
 				<ThemeToggle />
 			</header>
 			<Outlet />
+			<TanStackRouterDevtools />
 		</>
 	),
 });

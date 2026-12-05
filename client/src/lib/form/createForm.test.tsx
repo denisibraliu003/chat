@@ -121,6 +121,30 @@ describe("createForm", () => {
 		}
 	});
 
+	test("shows a spinner and blocks another submit while a request is pending", async () => {
+		let finish!: (message: string) => void;
+		const onSubmit = mock(
+			() =>
+				new Promise<string>((resolve) => {
+					finish = resolve;
+				}),
+		);
+		const { email, password, submit } = setup(onSubmit);
+		fireEvent.change(email, { target: { value: "a@b.co" } });
+		fireEvent.change(password, { target: { value: "longenough" } });
+		fireEvent.click(submit);
+
+		await screen.findByRole("status", { name: "Loading" });
+		expect(submit.getAttribute("aria-disabled")).toBe("true");
+		fireEvent.click(submit);
+		expect(onSubmit).toHaveBeenCalledTimes(1);
+
+		finish("Request failed");
+		await screen.findByRole("alert");
+		expect(screen.queryByRole("status", { name: "Loading" })).toBeNull();
+		expect(submit.getAttribute("aria-disabled")).toBeNull();
+	});
+
 	test("password show/hide toggle", () => {
 		const { password } = setup(() => {});
 		expect(password.type).toBe("password");

@@ -1,6 +1,8 @@
 // biome-ignore-all lint/correctness/noComponentHookFactories: createForm is a module-scope factory by design
+import { Eye, EyeSlash } from "@gravity-ui/icons";
 import {
 	Button,
+	type ButtonProps,
 	Checkbox,
 	Description,
 	FieldError,
@@ -8,6 +10,7 @@ import {
 	Label,
 	ListBox,
 	Select,
+	Spinner,
 	TextArea,
 	TextField,
 } from "@heroui/react";
@@ -221,20 +224,24 @@ export function createForm<S extends z.ZodObject>(schema: S) {
 							type={isPassword && revealed ? "text" : type}
 						>
 							<Label>{label}</Label>
-							<div className="flex items-center gap-2">
+							<div className="relative flex">
 								<Input
-									className="flex-1"
+									className={
+										isPassword ? "min-w-0 flex-1 pr-12" : "min-w-0 flex-1"
+									}
 									placeholder={placeholder}
 									autoComplete={autoComplete}
 								/>
 								{isPassword && (
 									<Button
-										variant="secondary"
+										variant="ghost"
 										size="sm"
+										isIconOnly
+										className="absolute end-1 top-1/2 z-10 -translate-y-1/2 text-muted"
 										aria-label={revealed ? "Hide password" : "Show password"}
 										onPress={() => setRevealed((r) => !r)}
 									>
-										{revealed ? "Hide" : "Show"}
+										{revealed ? <EyeSlash /> : <Eye />}
 									</Button>
 								)}
 							</div>
@@ -434,21 +441,28 @@ export function createForm<S extends z.ZodObject>(schema: S) {
 		);
 	}
 
-	function FormSubmit({ children }: { children: ReactNode }) {
+	function FormSubmit({
+		children,
+		className,
+		variant,
+	}: Pick<ButtonProps, "className" | "variant"> & { children: ReactNode }) {
 		const form = useFormContext();
 		return (
 			<form.Subscribe
 				selector={(s) => ({
 					isSubmitting: s.isSubmitting,
-					invalid: s.submissionAttempts > 0 && !s.canSubmit,
+					invalid: s.submissionAttempts > 0 && !s.canSubmit && !s.isSubmitting,
 				})}
 			>
 				{({ isSubmitting, invalid }) => (
 					<Button
 						type="submit"
+						className={className}
+						variant={variant}
 						isPending={isSubmitting}
-						isDisabled={isSubmitting || invalid}
+						isDisabled={invalid}
 					>
+						{isSubmitting && <Spinner color="current" size="sm" />}
 						{children}
 					</Button>
 				)}

@@ -13,6 +13,7 @@ export const Route = createFileRoute("/sign-up")({
 			await context.queryClient.ensureQueryData(sessionQueryOptions);
 		if (session) throw redirect({ to: "/" });
 	},
+	head: () => ({ meta: [{ title: "Sign up | Unified Chat" }] }),
 	component: SignUp,
 });
 
@@ -25,12 +26,13 @@ function SignUp() {
 	return (
 		<AuthLayout
 			title="Create your account"
-			subtitle="Sign up to start using Unified Chat"
+			subtitle="Get started with Unified Chat."
 			switchPrompt="Already have an account?"
 			switchLabel="Sign in"
 			switchHref="/sign-in"
 		>
 			<Form
+				className="flex flex-col gap-2"
 				defaultValues={{ name: "", email: "", password: "" }}
 				onSubmit={async (values) => {
 					const { error } = await authClient.signUp.email(values);
@@ -42,20 +44,32 @@ function SignUp() {
 				}}
 			>
 				<FormError />
-				<FormInput name="name" label="Name" autoComplete="name" />
+				<FormInput
+					name="name"
+					label="Name"
+					placeholder="Name"
+					autoComplete="name"
+				/>
 				<FormInput
 					name="email"
 					label="Email"
+					placeholder="Email"
 					type="email"
 					autoComplete="email"
 				/>
 				<FormInput
 					name="password"
 					label="Password"
+					placeholder="Password"
 					type="password"
 					autoComplete="new-password"
 				/>
-				<FormSubmit>Create account</FormSubmit>
+				<FormSubmit
+					variant="tertiary"
+					className="h-11 w-full rounded-full border border-border font-medium md:h-10"
+				>
+					Create account
+				</FormSubmit>
 			</Form>
 		</AuthLayout>
 	);

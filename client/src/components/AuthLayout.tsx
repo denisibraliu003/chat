@@ -1,5 +1,7 @@
-import { Typography } from "@heroui/react";
+import { Button, Popover, Separator, Surface, Typography } from "@heroui/react";
+import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import polarMark from "~/assets/polar-mark.svg";
 import { GoogleButton } from "./GoogleButton";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -8,31 +10,9 @@ type AuthLayoutProps = {
 	subtitle: string;
 	switchPrompt: string;
 	switchLabel: string;
-	switchHref: string;
+	switchHref: "/sign-in" | "/sign-up";
 	children: ReactNode;
 };
-
-// Placeholder mark (ReUI logo), to be replaced.
-function Logo() {
-	return (
-		<svg
-			width="28"
-			height="28"
-			viewBox="0 0 24 24"
-			fill="none"
-			aria-hidden="true"
-			className="text-foreground"
-		>
-			<rect width="24" height="24" rx="6" fill="currentColor" />
-			<path
-				d="M7 8h10M7 12h10M7 16h6"
-				stroke="var(--background)"
-				strokeWidth="2"
-				strokeLinecap="round"
-			/>
-		</svg>
-	);
-}
 
 export function AuthLayout({
 	title,
@@ -43,44 +23,59 @@ export function AuthLayout({
 	children,
 }: AuthLayoutProps) {
 	return (
-		<div className="flex flex-1 flex-col">
-			<header className="flex items-center justify-between gap-4 p-4">
-				<div className="flex items-center gap-2">
-					<Logo />
-					<span className="text-lg font-semibold">Unified Chat</span>
-				</div>
-				<div className="flex items-center gap-4">
-					<p className="text-sm text-muted">
-						{switchPrompt}{" "}
-						<a
-							href={switchHref}
-							className="font-medium text-foreground underline"
+		<main className="flex min-h-dvh items-center justify-center px-4 py-8">
+			<Surface className="flex w-full max-w-md flex-col gap-8 rounded-3xl p-6 sm:p-12 dark:bg-surface/70">
+				<header className="flex flex-col items-start gap-4">
+					<Popover>
+						<Button
+							aria-label="Appearance"
+							variant="ghost"
+							isIconOnly
+							className="size-12 rounded-xl md:size-12"
 						>
-							{switchLabel}
-						</a>
-					</p>
-					<ThemeToggle />
-				</div>
-			</header>
-			<main className="flex flex-1 items-center justify-center p-4">
-				<div className="flex w-full max-w-sm flex-col gap-6">
-					<div className="flex flex-col gap-1 text-center">
-						<Typography.Heading level={1} className="text-2xl font-semibold">
-							{title}
-						</Typography.Heading>
-						<Typography.Paragraph className="text-muted">
-							{subtitle}
-						</Typography.Paragraph>
-					</div>
+							<img
+								src={polarMark}
+								alt=""
+								width={48}
+								height={48}
+								className="dark:invert"
+							/>
+						</Button>
+						<Popover.Content placement="bottom start">
+							<Popover.Dialog aria-label="Appearance">
+								<ThemeToggle />
+							</Popover.Dialog>
+						</Popover.Content>
+					</Popover>
+					<Typography.Heading
+						level={1}
+						className="text-2xl font-[450] tracking-normal"
+					>
+						{title}
+					</Typography.Heading>
+					<Typography.Paragraph className="text-lg leading-7 text-muted">
+						{subtitle}
+					</Typography.Paragraph>
+				</header>
+				<div className="flex flex-col gap-4 [--border-width-field:1px] [--field-border:var(--border)] [&_.input]:h-11 [&_.input]:rounded-xl [&_.input]:shadow-none [&_.label]:sr-only md:[&_.input]:h-10">
 					<GoogleButton />
-					<div className="flex items-center gap-3 text-sm text-muted">
-						<hr className="flex-1 border-border" />
+					<div className="flex items-center gap-6 text-sm text-muted">
+						<Separator isDecorative className="flex-1" />
 						<span>or</span>
-						<hr className="flex-1 border-border" />
+						<Separator isDecorative className="flex-1" />
 					</div>
 					{children}
 				</div>
-			</main>
-		</div>
+				<p className="pt-2 text-center text-xs leading-5 text-muted">
+					{switchPrompt}{" "}
+					<Link
+						to={switchHref}
+						className="font-medium text-foreground underline-offset-4 hover:underline focus-visible:underline"
+					>
+						{switchLabel}
+					</Link>
+				</p>
+			</Surface>
+		</main>
 	);
 }
