@@ -1,7 +1,7 @@
 {
   "extends": "../tsconfig.json",
   "files": [],
-  // Bun (tests) reads only this file, not the references below.
+  // Editors read only this file, not the references below.
   "compilerOptions": {
     "paths": {
       "~/*": ["./src/*"]

@@ -1,5 +1,3 @@
-import { afterEach, describe, expect, mock, test } from "bun:test";
-
 import {
   cleanup,
   fireEvent,
@@ -7,6 +5,7 @@ import {
   screen,
   waitFor,
 } from "@testing-library/react";
+import { afterEach, describe, expect, test, vi } from "vitest";
 import { z } from "zod";
 
 import { createForm } from "./create-form";
@@ -88,7 +87,7 @@ describe("createForm", () => {
   });
 
   test("blocks invalid submit, shows errors, calls onSubmit when valid", async () => {
-    const onSubmit = mock((_v: z.infer<typeof schema>) => {});
+    const onSubmit = vi.fn<(v: z.infer<typeof schema>) => void>();
     const { email, password, submit } = setup(onSubmit);
     fireEvent.click(submit);
     await waitFor(() =>
@@ -125,7 +124,7 @@ describe("createForm", () => {
 
   test("shows a spinner and blocks another submit while a request is pending", async () => {
     let finish!: (message: string) => void;
-    const onSubmit = mock(
+    const onSubmit = vi.fn<() => Promise<string>>(
       () =>
         new Promise<string>((resolve) => {
           finish = resolve;
@@ -200,7 +199,7 @@ describe("extra fields", () => {
   });
 
   test("submits textarea, select, multi-select and checkbox values", async () => {
-    const onSubmit = mock((_v: z.infer<typeof extraSchema>) => {});
+    const onSubmit = vi.fn<(v: z.infer<typeof extraSchema>) => void>();
     setupExtra(onSubmit);
     fireEvent.change(screen.getByLabelText("Bio"), {
       target: { value: "hello" },
@@ -218,7 +217,7 @@ describe("extra fields", () => {
   });
 
   test("errors show after a submit attempt and checkbox renders its link", async () => {
-    const onSubmit = mock((_v: z.infer<typeof extraSchema>) => {});
+    const onSubmit = vi.fn<(v: z.infer<typeof extraSchema>) => void>();
     setupExtra(onSubmit);
     expect(screen.getByRole("link", { name: "terms" })).toBeTruthy();
     expect(screen.queryByText("Bio too short")).toBeNull();

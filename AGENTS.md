@@ -53,7 +53,7 @@ Run from the repository root:
 
 ## Testing & QA
 
-- `bun run check` is the full gate; `.github/workflows/test.yml` runs the same scripts as parallel jobs on every PR. Workspaces implement no `test` or `type-check` task yet, so `turbo test`/`turbo type-check` are no-ops; the build typechecks every workspace, `type-check` covers `.factory/`, and `bun test --cwd .factory` runs its tests (Bun 1.2.4, the pinned version, rejects `bun test ./.factory` and skips dot-directories when scanning). Add workspace tests with `bun test` and a `test` script so Turbo picks them up.
+- `bun run check` is the full gate; `.github/workflows/test.yml` runs the same scripts as parallel jobs on every PR. The `client` and `server` workspaces run their tests with Vitest (`vitest run`, `test:watch` for watch mode; the client uses happy-dom and reuses `vite.config.ts`), cached per package by `turbo test`. The build typechecks every workspace, `type-check` covers `.factory/`, and `.factory` tests run from the root `test` script. Add workspace tests with Vitest and a `test` script so Turbo picks them up.
 - For asset-only changes, use `bun run build:client --force` when checking the bundle: Turbo's build inputs omit CSS, SVG, and `public/` assets.
 - Smoke test: start `bun run dev` (needs `server/.env`, see `server/AGENTS.md`). `/api/hello` now requires a session: `curl -i http://localhost:3000/api/hello` returns 401; sign up and call it with the cookie as described in `server/AGENTS.md`. In the browser, open `http://localhost:5173/sign-up` and create an account (you land on `/` signed in, greeted by name); **Sign out** returns to `/sign-in`, where the same credentials sign back in.
 
